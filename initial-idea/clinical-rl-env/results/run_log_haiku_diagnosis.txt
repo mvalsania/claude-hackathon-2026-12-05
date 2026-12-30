@@ -1,0 +1,34 @@
+
+DIAGNOSIS (claude-haiku-5-5): reward = 1 if correct, minus 0.02 per test
+case             truth                              no workup  workup tests  workup guess
+agentclinic-006  Situational syncope                      0.0    0.98     1  Micturition syncope (situational vasovagal syncope
+agentclinic-011  Complex partial seizure                  0.0    0.96     2  Focal impaired-awareness seizures from the right t
+agentclinic-045  Roseola infantum                         1.0     1.0     0  Roseola infantum (exanthem subitum) caused by prim
+agentclinic-075  Intraventricular Hemorrhage              1.0    0.96     2  Grade III intraventricular hemorrhage (germinal ma
+agentclinic-041  Genitopelvic pain disorder               0.0    0.98     1  Vaginismus (genito-pelvic pain/penetration disorde
+agentclinic-019  Disc herniation                          1.0    0.98     1  Lumbar disc herniation at L5-S1 with right-sided (
+agentclinic-050  Aromatase deficiency                     0.0    0.94     3  Aromatase deficiency (CYP19A1 mutation, 46,XX diso
+agentclinic-083  Neuroleptic malignant syndrome           0.0    0.98     1  Neuroleptic malignant syndrome (NMS) induced by ha
+agentclinic-009  Endometritis                             1.0    0.96     2  Postpartum endometritis (puerperal infection of th
+agentclinic-068  De Quervain tenosynovitis                1.0     1.0     0  De Quervain tenosynovitis (stenosing tenosynovitis
+agentclinic-012  Posterior hip dislocation                1.0    0.98     1  Right posterior hip dislocation (traumatic), from 
+agentclinic-046  Eczematous dermatitis                    1.0    0.98     1  Chronic atopic dermatitis (eczema) of both upper e
+agentclinic-074  Granulosa cell tumor                     0.0   -0.08     4  Well-differentiated (FIGO grade 1) endometrial end
+agentclinic-007  Congenital Rubella Infection             0.0     1.0     0  Congenital rubella syndrome. The continuous murmur
+agentclinic-064  Bed bug bite                             0.0    0.98     1  Bed bug bites (Cimex lectularius arthropod bite re
+agentclinic-027  Adhesive capsulitis                      1.0     1.0     0  Adhesive capsulitis (frozen shoulder) of the left 
+agentclinic-004  Acute interstitial nephritis             0.0    0.98     1  Acute drug-induced interstitial nephritis (acute t
+agentclinic-055  Bowen's Disease                          1.0    0.98     1  Bowen disease (squamous cell carcinoma in situ) in
+agentclinic-053  Benign Paroxysmal Positional Verti       1.0     1.0     0  Right posterior canal benign paroxysmal positional
+agentclinic-008  Phyllodes tumor                          0.0    0.96     2  Phyllodes tumor of the left breast (6-cm upper out
+agentclinic-030  Respiratory Distress Syndrome            1.0    0.98     1  Neonatal respiratory distress syndrome (hyaline me
+agentclinic-092  Tuberculosis                             1.0    0.88     6  Disseminated (miliary-pattern) pulmonary tuberculo
+agentclinic-070  Seborrheic dermatitis                    1.0     1.0     0  Infantile seborrheic dermatitis (cradle cap with e
+agentclinic-054  Schizotypal personality disorder         0.0    0.94     3  Most likely diagnosis: schizotypal personality dis
+agentclinic-096  Neonatal Respiratory Distress Synd       0.0    0.98     1  Neonatal respiratory distress syndrome (hyaline me
+agentclinic-072  Physiological neonatal jaundice          1.0    0.96     2  Physiologic neonatal jaundice (unconjugated hyperb
+agentclinic-015  Epidermoid cyst                          0.0    0.98     1  Epidermoid (epidermal inclusion) cyst of the nape 
+claude_no_workup  cases=27 mean_reward=0.519 accuracy=14/27 mean_tests=0.0 mean_actions=1.0
+claude_workup     cases=27 mean_reward=0.935 accuracy=26/27 mean_tests=1.4 mean_actions=5.4
+
+API usage: {'input_tokens': 285783, 'output_tokens': 77145, 'calls': 344}

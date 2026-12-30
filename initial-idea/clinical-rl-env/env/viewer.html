@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clinical RL environment viewer</title>
+<style>
+  :root {
+    --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f7f5;
+    --agent:#1d4ed8; --agent-bg:#eef2ff;          /* trainee agent: blue */
+    --env:#b45309;   --env-bg:#fff7ed;            /* RL environment (trainer): amber */
+    --good:#15803d; --good-bg:#ecfdf3; --bad:#b91c1c; --bad-bg:#fef2f2; --mid:#a16207; --mid-bg:#fefce8;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; color:var(--ink); background:#fff;
+         display:flex; flex-direction:column; height:100vh; }
+  header { display:flex; gap:10px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0 10px 0 0; font-weight:650; }
+  select, button { font:inherit; font-size:13.5px; padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  button.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  label.ctl { font-size:13px; color:var(--muted); display:flex; gap:6px; align-items:center; }
+  #status { margin-left:auto; color:var(--muted); font-size:13px; }
+  main { flex:1; display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(320px, 1fr); min-height:0; }
+  .convo { display:flex; flex-direction:column; min-height:0; border-right:1px solid var(--line); background:var(--bg); }
+  #episode { padding:10px 18px; border-bottom:1px solid var(--line); background:#fff; min-height:58px; }
+  #episode .t { font-weight:650; }
+  #episode .s { color:var(--muted); font-size:13px; }
+  .legend { display:flex; gap:16px; font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:0; }
+  #log { flex:1; overflow:auto; padding:18px 22px 40px; scroll-behavior:smooth; }
+  .msg { max-width:82%; margin:0 0 14px; animation:in .35s ease-out; }
+  @keyframes in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .msg .who { font-size:11.5px; font-weight:650; letter-spacing:.04em; text-transform:uppercase; margin:0 0 3px 2px; }
+  .msg .body { padding:10px 13px; border-radius:10px; white-space:pre-wrap; font-size:14px; border:1px solid; }
+  .msg.env .who { color:var(--env); }
+  .msg.env .body { background:var(--env-bg); border-color:#fed7aa; border-top-left-radius:3px; }
+  .msg.agent { margin-left:auto; }
+  .msg.agent .who { color:var(--agent); text-align:right; margin-right:2px; }
+  .msg.agent .body { background:var(--agent-bg); border-color:#c7d2fe; border-top-right-radius:3px; }
+  .msg .kind { font-weight:650; }
+  .reward { margin:2px 0 18px; display:flex; justify-content:center; animation:in .35s ease-out; }
+  .reward .chip { padding:6px 14px; border-radius:999px; font-size:13.5px; border:1px solid; }
+  .chip.good { color:var(--good); background:var(--good-bg); border-color:#bbf7d0; }
+  .chip.bad { color:var(--bad); background:var(--bad-bg); border-color:#fecaca; }
+  .chip.mid { color:var(--mid); background:var(--mid-bg); border-color:#fde68a; }
+  .chip b { font-variant-numeric:tabular-nums; }
+  .divider { text-align:center; color:var(--muted); font-size:12.5px; margin:26px 0 16px; }
+  .typing { color:var(--muted); font-size:13px; margin:0 0 14px 4px; }
+  .typing.agent { text-align:right; margin-right:4px; }
+  aside { display:flex; flex-direction:column; gap:14px; padding:14px 16px; overflow:auto; }
+  .card h3 { margin:0 0 4px; font-size:13.5px; }
+  .card p.sub { margin:0 0 8px; color:var(--muted); font-size:12px; }
+  svg text { font-size:11px; fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; }
+  td, th { text-align:left; padding:5px 6px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:500; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+  .how { font-size:12.5px; color:var(--muted); }
+  .how b { color:var(--ink); font-weight:600; }
+  @media (max-width: 900px) {
+    body { height:auto; }
+    main { grid-template-columns:1fr; }
+    .convo { border-right:0; height:70vh; }
+    .msg { max-width:94%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Clinical RL environment</h1>
+  <select id="source"></select>
+  <button class="primary" id="play">Replay</button>
+  <button id="pause">Pause</button>
+  <button id="stop">Stop</button>
+  <button id="clear">Clear</button>
+  <label class="ctl">Reading speed
+    <select id="speed"><option value="0.5">slow</option><option value="1" selected>normal</option><option value="2">fast</option><option value="6">skim</option></select>
+  </label>
+  <div id="status">Connecting…</div>
+</header>
+<main>
+  <section class="convo">
+    <div id="episode">
+      <div class="t">Waiting for an episode</div>
+      <div class="s">Pick a saved run and press Replay, or start a live run with <code>env/run_eval.py diagnosis --live</code>.</div>
+    </div>
+    <div id="log"></div>
+  </section>
+  <aside>
+    <div class="legend" style="margin:0">
+      <span><span class="dot" style="background:var(--env)"></span>RL environment (trainer): shows the case, answers, scores</span>
+    </div>
+    <div class="legend" style="margin:-10px 0 0">
+      <span><span class="dot" style="background:var(--agent)"></span>Trainee agent: the model being evaluated or trained</span>
+    </div>
+    <div class="card">
+      <h3>Running mean reward</h3>
+      <p class="sub">One line per policy; each point is the mean over the episodes finished so far.</p>
+      <svg id="chart" width="100%" height="200"></svg>
+    </div>
+    <div class="card">
+      <h3>Scores so far</h3>
+      <table id="scores"><thead><tr><th>Policy</th><th class="num">Episodes</th><th class="num">Mean</th><th class="num">Last</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card how" id="how"></div>
+  </aside>
+</main>
+<script>
+const COLORS = ["#1d4ed8", "#e4572e", "#7c3aed", "#d97706", "#16a34a", "#db2777", "#0f172a", "#64748b"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const LOADED = Date.now() / 1000;
+let series = {}, order = [], current = null, queue = [], paused = false, timer = null;
+
+const HOW = {
+  diagnosis: "<b>Diagnosis environment.</b> The trainee sees only age, sex and the complaint. Each turn it asks about the history, examines, orders one test, or commits to a diagnosis. The environment answers from the case record. <b>Reward:</b> 1 if the diagnosis is right, minus 0.02 per test.",
+};
+
+function key(ep) { return `${ep.env} · ${ep.policy}${ep.model ? " · " + ep.model.replace("claude-", "") : ""}`; }
+function agentName(ep) { return ep && ep.model ? `Trainee agent · ${ep.model.replace("claude-", "")}` : `Trainee agent · ${ep ? ep.policy : ""} (scripted)`; }
+function words(s) { return String(s || "").split(/\s+/).length; }
+
+// How long to leave a message on screen before showing the next one (seconds, at "normal").
+function dwell(ev) {
+  if (ev.t === "episode_start") return 2.5;
+  if (ev.t === "episode_end") return 2.5;
+  if (ev.t === "reward") return 3;
+  return Math.min(14, 2 + words(ev.text) * 0.16);  // about 375 words a minute, capped
+}
+
+function append(html) {
+  const log = $("log");
+  log.querySelectorAll(".typing").forEach(n => n.remove());
+  log.insertAdjacentHTML("beforeend", html);
+  log.scrollTop = log.scrollHeight;
+}
+function typing(who) {
+  const log = $("log");
+  log.querySelectorAll(".typing").forEach(n => n.remove());
+  log.insertAdjacentHTML("beforeend", who === "agent"
+    ? `<div class="typing agent">${esc(agentName(current))} is thinking…</div>`
+    : `<div class="typing">RL environment is responding…</div>`);
+  log.scrollTop = log.scrollHeight;
+}
+
+function render(ev) {
+  if (ev.t === "episode_start") {
+    current = ev;
+    $("log").innerHTML = "";
+    $("episode").innerHTML = `<div class="t">${esc(ev.env)} · ${esc(ev.case)} — ${esc(ev.title || "")}</div>` +
+      `<div class="s">Policy: ${esc(ev.policy)}${ev.model ? " (" + esc(ev.model) + ")" : ""}</div>`;
+    $("how").innerHTML = HOW[ev.env] || "";
+    append(`<div class="divider">New episode: ${esc(ev.case)}</div>`);
+  } else if (ev.t === "obs") {
+    append(`<div class="msg env"><div class="who">RL environment (trainer)</div><div class="body">${esc(ev.text)}</div></div>`);
+  } else if (ev.t === "action") {
+    const m = String(ev.text).match(/^([A-Z]+):\s*([\s\S]*)$/);
+    const body = m ? `<span class="kind">${esc(m[1])}</span>: ${esc(m[2])}` : esc(ev.text);
+    append(`<div class="msg agent"><div class="who">${esc(agentName(current))}</div><div class="body">${body}</div></div>`);
+  } else if (ev.t === "reward") {
+    const d = ev.detail || {}, v = ev.value;
+    const cls = v >= 0.8 ? "good" : v < 0 ? "bad" : "mid";
+    const parts = [];
+    if ("correct" in d) parts.push(d.correct ? "correct" : `wrong (answer: ${d.truth})`, `${d.tests} test${d.tests === 1 ? "" : "s"}`);
+    if ("action_ok" in d) {
+      parts.push(d.action_ok ? "decision ✓" : "decision ✗", d.dose_ok ? "doses ✓" : "doses ✗");
+      if (d.checkpoint_share != null) parts.push(`checkpoints ${Math.round(d.checkpoint_share * 100)}%`);
+      if (d.safety_violations && d.safety_violations.length) parts.push("SAFETY: " + d.safety_violations.join("; "));
+    }
+    append(`<div class="reward"><span class="chip ${cls}">Reward <b>${v}</b> · ${esc(parts.join(" · "))}</span></div>`);
+  } else if (ev.t === "episode_end" && current) {
+    const k = key(current);
+    if (!series[k]) { series[k] = { vals: [], color: COLORS[order.length % COLORS.length] }; order.push(k); }
+    series[k].vals.push(ev.value);
+    append(`<div class="divider">Episode finished · reward ${ev.value}</div>`);
+    draw();
+  }
+}
+
+// Queue: events older than page load (backlog) are shown at once; new ones are paced for reading.
+function enqueue(ev) {
+  if (ev.time && ev.time < LOADED - 2) { render(ev); return; }
+  queue.push(ev); pump();
+}
+function pump() {
+  if (timer || paused || !queue.length) { updateStatus(); return; }
+  const ev = queue.shift();
+  render(ev);
+  const next = queue[0];
+  if (next && (next.t === "obs" || next.t === "action")) typing(next.t === "action" ? "agent" : "env");
+  const speed = parseFloat($("speed").value);
+  timer = setTimeout(() => { timer = null; pump(); }, dwell(ev) * 1000 / speed);
+  updateStatus();
+}
+function updateStatus() {
+  $("status").textContent = paused ? `Paused · ${queue.length} messages waiting` :
+    queue.length ? `Playing · ${queue.length} messages waiting` : "Live · up to date";
+}
+
+function draw() {
+  const svg = $("chart"), W = svg.clientWidth || 400, H = 200, L = 34, R = 8, T = 8, B = 22;
+  let maxN = 1, lo = 0, hi = 1; const pts = {};
+  for (const k of order) {
+    let s = 0; pts[k] = series[k].vals.map((x, i) => (s += x, s / (i + 1)));
+    maxN = Math.max(maxN, pts[k].length);
+    for (const y of pts[k]) { lo = Math.min(lo, y); hi = Math.max(hi, y); }
+  }
+  const x = i => L + (W - L - R) * (maxN === 1 ? 0.5 : i / (maxN - 1));
+  const y = v => T + (H - T - B) * (hi - v) / (hi - lo || 1);
+  let g = "";
+  for (let t = Math.ceil(lo * 4) / 4; t <= hi + 1e-9; t += 0.25)
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#eef0f3"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${t.toFixed(2)}</text>`;
+  g += `<text x="${W - R}" y="${H - 5}" text-anchor="end">episodes finished →</text>`;
+  for (const k of order) {
+    const p = pts[k], c = series[k].color;
+    if (p.length > 1) g += `<polyline fill="none" stroke="${c}" stroke-width="2" points="${p.map((v, i) => x(i) + "," + y(v)).join(" ")}"/>`;
+    g += `<circle cx="${x(p.length - 1)}" cy="${y(p[p.length - 1])}" r="3.5" fill="${c}"/>`;
+  }
+  svg.innerHTML = g;
+  $("scores").querySelector("tbody").innerHTML = order.map(k => {
+    const v = series[k].vals, m = v.reduce((a, b) => a + b, 0) / v.length;
+    return `<tr><td><span class="sw" style="background:${series[k].color}"></span>${esc(k)}</td><td class="num">${v.length}</td><td class="num">${m.toFixed(3)}</td><td class="num">${v[v.length - 1]}</td></tr>`;
+  }).join("");
+}
+
+function resetView() {
+  series = {}; order = []; current = null; queue = [];
+  clearTimeout(timer); timer = null;
+  $("log").innerHTML = ""; draw(); updateStatus();
+}
+
+fetch("/sources").then(r => r.json()).then(list => {
+  $("source").innerHTML = list.map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join("");
+});
+$("play").onclick = () => fetch(`/replay?source=${encodeURIComponent($("source").value)}&speed=1`, { method: "POST" });
+$("pause").onclick = () => { paused = !paused; $("pause").textContent = paused ? "Resume" : "Pause"; pump(); };
+$("stop").onclick = () => { fetch("/stop", { method: "POST" }); queue = []; updateStatus(); };
+$("clear").onclick = () => fetch("/clear", { method: "POST" });
+window.onresize = draw;
+
+const es = new EventSource("/events");
+es.onopen = () => { resetView(); };
+es.onerror = () => { $("status").textContent = "Disconnected, retrying…"; };
+es.onmessage = m => enqueue(JSON.parse(m.data));
+es.addEventListener("reset", resetView);
+draw(); updateStatus();
+</script>
+</body>
+</html>

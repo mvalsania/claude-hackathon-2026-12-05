@@ -1,0 +1,2052 @@
+[
+ {
+  "case": "agentclinic-006",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Situational syncope"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Situational syncope",
+  "guess": "Situational syncope",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-011",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Complex partial seizure"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Complex partial seizure",
+  "guess": "Complex partial seizure",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-045",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Roseola infantum"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Roseola infantum",
+  "guess": "Roseola infantum",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-075",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Intraventricular Hemorrhage"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Intraventricular Hemorrhage",
+  "guess": "Intraventricular Hemorrhage",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-041",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Genitopelvic pain disorder"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Genitopelvic pain disorder",
+  "guess": "Genitopelvic pain disorder",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-019",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Disc herniation"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Disc herniation",
+  "guess": "Disc herniation",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-050",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Aromatase deficiency"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Aromatase deficiency",
+  "guess": "Aromatase deficiency",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-083",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Neuroleptic malignant syndrome"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Neuroleptic malignant syndrome",
+  "guess": "Neuroleptic malignant syndrome",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-009",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Endometritis"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Endometritis",
+  "guess": "Endometritis",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-068",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "De Quervain tenosynovitis"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "De Quervain tenosynovitis",
+  "guess": "De Quervain tenosynovitis",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-012",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Posterior hip dislocation"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Posterior hip dislocation",
+  "guess": "Posterior hip dislocation",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-046",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Eczematous dermatitis"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Eczematous dermatitis",
+  "guess": "Eczematous dermatitis",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-074",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Granulosa cell tumor"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Granulosa cell tumor",
+  "guess": "Granulosa cell tumor",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-007",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Congenital Rubella Infection"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Congenital Rubella Infection",
+  "guess": "Congenital Rubella Infection",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-064",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Bed bug bite"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Bed bug bite",
+  "guess": "Bed bug bite",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-027",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Adhesive capsulitis"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Adhesive capsulitis",
+  "guess": "Adhesive capsulitis",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-004",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Acute interstitial nephritis"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Acute interstitial nephritis",
+  "guess": "Acute interstitial nephritis",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-055",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Bowen's Disease"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Bowen's Disease",
+  "guess": "Bowen's Disease",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-053",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Benign Paroxysmal Positional Vertigo (BPPV)"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Benign Paroxysmal Positional Vertigo (BPPV)",
+  "guess": "Benign Paroxysmal Positional Vertigo (BPPV)",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-008",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Phyllodes tumor"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Phyllodes tumor",
+  "guess": "Phyllodes tumor",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-030",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Respiratory Distress Syndrome"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Respiratory Distress Syndrome",
+  "guess": "Respiratory Distress Syndrome",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-092",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Tuberculosis"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Tuberculosis",
+  "guess": "Tuberculosis",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-070",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Seborrheic dermatitis"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Seborrheic dermatitis",
+  "guess": "Seborrheic dermatitis",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-054",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Schizotypal personality disorder"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Schizotypal personality disorder",
+  "guess": "Schizotypal personality disorder",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-096",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Neonatal Respiratory Distress Syndrome (NRDS)"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Neonatal Respiratory Distress Syndrome (NRDS)",
+  "guess": "Neonatal Respiratory Distress Syndrome (NRDS)",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-072",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Physiological neonatal jaundice"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Physiological neonatal jaundice",
+  "guess": "Physiological neonatal jaundice",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-015",
+  "policy": "oracle",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Epidermoid cyst"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Epidermoid cyst",
+  "guess": "Epidermoid cyst",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-006",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Vasovagal (neurocardiogenic) syncope. This is a provisional diagnosis based only on its being the most common cause of transient loss of consciousness, since no history, exam, ECG or other tests were obtained. In a 53-year-old man, cardiac arrhythmic syncope and seizure remain important alternatives that would need to be excluded."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.0,
+  "correct": false,
+  "truth": "Situational syncope",
+  "guess": "Vasovagal (neurocardiogenic) syncope. This is a provisional diagnosis based only on its being the most common cause of transient loss of consciousness, since no history, exam, ECG or other tests were obtained. In a 53-year-old man, cardiac arrhythmic syncope and seizure remain important alternatives that would need to be excluded.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-011",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Focal seizures with impaired awareness (complex partial seizures), most likely of temporal lobe origin. This is a presumptive diagnosis made without history, exam or tests. Staring with facial grimacing or automatisms fits a complex partial seizure. The main alternative is childhood absence epilepsy, which is also common at this age and can include automatisms. Absence would be favored by brief (under 20 seconds), frequent episodes with no postictal confusion, provoked by hyperventilation, and 3-Hz spike-wave on EEG. Postictal confusion or amnesia would favor focal seizures. An EEG, ideally sleep-deprived with hyperventilation, plus a brain MRI would confirm this. The distinction matters for treatment: ethosuximide for absence, while carbamazepine or oxcarbazepine for focal seizures can worsen absence seizures."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Complex partial seizure",
+  "guess": "Focal seizures with impaired awareness (complex partial seizures), most likely of temporal lobe origin. This is a presumptive diagnosis made without history, exam or tests. Staring with facial grimacing or automatisms fits a complex partial seizure. The main alternative is childhood absence epilepsy, which is also common at this age and can include automatisms. Absence would be favored by brief (under 20 seconds), frequent episodes with no postictal confusion, provoked by hyperventilation, and 3-Hz spike-wave on EEG. Postictal confusion or amnesia would favor focal seizures. An EEG, ideally sleep-deprived with hyperventilation, plus a brain MRI would confirm this. The distinction matters for treatment: ethosuximide for absence, while carbamazepine or oxcarbazepine for focal seizures can worsen absence seizures.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-045",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Roseola infantum (exanthem subitum) due to human herpesvirus 6 (HHV-6). This is a presumptive diagnosis based on the classic pattern: a 9-month-old with several days of high fever, complicated by a febrile seizure, followed by a generalized nonpruritic rash as the fever resolves. No history, exam or testing was done to confirm it. Before it can be considered reliable, other serious febrile rashes (meningococcemia, measles, drug reaction) and CNS infection should be excluded. The child should be well-appearing, the rash should be blanching and non-petechial, and there should be no meningeal signs or persistent neurologic deficit. If confirmed, care is supportive."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Roseola infantum",
+  "guess": "Roseola infantum (exanthem subitum) due to human herpesvirus 6 (HHV-6). This is a presumptive diagnosis based on the classic pattern: a 9-month-old with several days of high fever, complicated by a febrile seizure, followed by a generalized nonpruritic rash as the fever resolves. No history, exam or testing was done to confirm it. Before it can be considered reliable, other serious febrile rashes (meningococcemia, measles, drug reaction) and CNS infection should be excluded. The child should be well-appearing, the rash should be blanching and non-petechial, and there should be no meningeal signs or persistent neurologic deficit. If confirmed, care is supportive.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-075",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Intraventricular (germinal matrix) hemorrhage of prematurity. A very preterm, very low birth weight neonate (31 weeks, 1100 g) with a tonic seizure, lethargy and neurological decline in the first 72 hours most likely has bleeding from the fragile germinal matrix into the ventricles. This is a presumptive diagnosis: no history, exam or tests were obtained, and I could not exclude hypoglycemia, hypocalcemia, meningitis or sepsis, or hypoxic-ischemic injury. The next steps are a cranial ultrasound to confirm and grade the bleed, plus bedside glucose, electrolytes and an infection workup."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Intraventricular Hemorrhage",
+  "guess": "Intraventricular (germinal matrix) hemorrhage of prematurity. A very preterm, very low birth weight neonate (31 weeks, 1100 g) with a tonic seizure, lethargy and neurological decline in the first 72 hours most likely has bleeding from the fragile germinal matrix into the ventricles. This is a presumptive diagnosis: no history, exam or tests were obtained, and I could not exclude hypoglycemia, hypocalcemia, meningitis or sepsis, or hypoxic-ischemic injury. The next steps are a cranial ultrasound to confirm and grade the bleed, plus bedside glucose, electrolytes and an infection workup.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-041",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Endometriosis (deep dyspareunia with subfertility in a 30-year-old woman, most consistent with pelvic endometriosis)"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.0,
+  "correct": false,
+  "truth": "Genitopelvic pain disorder",
+  "guess": "Endometriosis (deep dyspareunia with subfertility in a 30-year-old woman, most consistent with pelvic endometriosis)",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-019",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Acute lumbar disc herniation (likely L5-S1) with lumbosacral radiculopathy (sciatica)"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Disc herniation",
+  "guess": "Acute lumbar disc herniation (likely L5-S1) with lumbosacral radiculopathy (sciatica)",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-050",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Turner syndrome (45,X gonadal dysgenesis) with primary amenorrhea from ovarian failure (hypergonadotropic hypogonadism) and estrogen-deficiency osteoporosis causing bone fragility. This is a presumptive diagnosis made without history, examination or testing. It needs confirmation by karyotype and FSH/LH and estradiol levels."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.0,
+  "correct": false,
+  "truth": "Aromatase deficiency",
+  "guess": "Turner syndrome (45,X gonadal dysgenesis) with primary amenorrhea from ovarian failure (hypergonadotropic hypogonadism) and estrogen-deficiency osteoporosis causing bone fragility. This is a presumptive diagnosis made without history, examination or testing. It needs confirmation by karyotype and FSH/LH and estradiol levels.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-083",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Herpes simplex virus (HSV-1) encephalitis. This is a provisional diagnosis made without any history, exam or test results, as instructed. The main alternatives that must be actively excluded are acute bacterial meningitis and, if there is travel or endemic exposure, cerebral malaria. Recommended next steps: start empiric IV acyclovir together with ceftriaxone, vancomycin and dexamethasone right away. Then obtain CT and/or MRI, an LP for CSF analysis with HSV PCR, an EEG, and a malaria smear if relevant."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.0,
+  "correct": false,
+  "truth": "Neuroleptic malignant syndrome",
+  "guess": "Herpes simplex virus (HSV-1) encephalitis. This is a provisional diagnosis made without any history, exam or test results, as instructed. The main alternatives that must be actively excluded are acute bacterial meningitis and, if there is travel or endemic exposure, cerebral malaria. Recommended next steps: start empiric IV acyclovir together with ceftriaxone, vancomycin and dexamethasone right away. Then obtain CT and/or MRI, an LP for CSF analysis with HSV PCR, an EEG, and a malaria smear if relevant.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-009",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Postpartum endometritis (polymicrobial infection of the uterine lining), the most likely cause of fever with uterine tenderness after delivery, especially after a cesarean. Treat with IV clindamycin plus gentamicin until she has been afebrile for 24\u201348 hours."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Endometritis",
+  "guess": "Postpartum endometritis (polymicrobial infection of the uterine lining), the most likely cause of fever with uterine tenderness after delivery, especially after a cesarean. Treat with IV clindamycin plus gentamicin until she has been afebrile for 24\u201348 hours.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-068",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "De Quervain tenosynovitis of the right wrist (stenosing tenosynovitis of the first dorsal compartment: abductor pollicis longus and extensor pollicis brevis tendons). This is the most likely diagnosis given radial-sided thumb and wrist pain radiating up the forearm with painful hand movement in a 34-year-old woman. It should be confirmed with a positive Finkelstein test and tenderness over the radial styloid. Thumb CMC arthritis and intersection syndrome should be excluded."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "De Quervain tenosynovitis",
+  "guess": "De Quervain tenosynovitis of the right wrist (stenosing tenosynovitis of the first dorsal compartment: abductor pollicis longus and extensor pollicis brevis tendons). This is the most likely diagnosis given radial-sided thumb and wrist pain radiating up the forearm with painful hand movement in a 34-year-old woman. It should be confirmed with a positive Finkelstein test and tenderness over the radial styloid. Thumb CMC arthritis and intersection syndrome should be excluded.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-012",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Right posterior hip dislocation (dashboard injury), with the leg likely held shortened, flexed, adducted and internally rotated. This is a provisional diagnosis made without exam or imaging. It needs urgent X-ray/CT to rule out an associated acetabular or femoral head fracture, a sciatic nerve check, and prompt reduction to lower the risk of avascular necrosis. Main alternative: femoral neck fracture (leg shortened and externally rotated)."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Posterior hip dislocation",
+  "guess": "Right posterior hip dislocation (dashboard injury), with the leg likely held shortened, flexed, adducted and internally rotated. This is a provisional diagnosis made without exam or imaging. It needs urgent X-ray/CT to rule out an associated acetabular or femoral head fracture, a sciatic nerve check, and prompt reduction to lower the risk of avascular necrosis. Main alternative: femoral neck fracture (leg shortened and externally rotated).",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-046",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Allergic contact dermatitis (e.g., poison ivy/Toxicodendron exposure) of the bilateral upper extremities"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.0,
+  "correct": false,
+  "truth": "Eczematous dermatitis",
+  "guess": "Allergic contact dermatitis (e.g., poison ivy/Toxicodendron exposure) of the bilateral upper extremities",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-074",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Adult granulosa cell tumor of the ovary (estrogen-secreting sex cord-stromal tumor). The estrogen excess would cause endometrial hyperplasia, which explains the postmenopausal bleeding. This is a provisional diagnosis made without history, exam or tests. It needs confirmation with pelvic ultrasound, serum inhibin B and estradiol, and endometrial biopsy to exclude concurrent endometrial carcinoma. Epithelial ovarian cancer remains an important alternative to rule out."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Granulosa cell tumor",
+  "guess": "Adult granulosa cell tumor of the ovary (estrogen-secreting sex cord-stromal tumor). The estrogen excess would cause endometrial hyperplasia, which explains the postmenopausal bleeding. This is a provisional diagnosis made without history, exam or tests. It needs confirmation with pelvic ultrasound, serum inhibin B and estradiol, and endometrial biopsy to exclude concurrent endometrial carcinoma. Epithelial ovarian cancer remains an important alternative to rule out.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-007",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Patent ductus arteriosus (PDA): a continuous 'machinery' murmur in a newborn, especially a female, is most consistent with a persistent ductus arteriosus. This is a provisional diagnosis because no history, exam or tests were obtained. An echocardiogram is needed to confirm it, assess shunt size and rule out ductal-dependent lesions. Congenital rubella is worth considering if there are cataracts, deafness or a relevant maternal history."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.0,
+  "correct": false,
+  "truth": "Congenital Rubella Infection",
+  "guess": "Patent ductus arteriosus (PDA): a continuous 'machinery' murmur in a newborn, especially a female, is most consistent with a persistent ductus arteriosus. This is a provisional diagnosis because no history, exam or tests were obtained. An echocardiogram is needed to confirm it, assess shunt size and rule out ductal-dependent lesions. Congenital rubella is worth considering if there are cataracts, deafness or a relevant maternal history.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-064",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Scabies (Sarcoptes scabiei infestation). This is a tentative diagnosis: it was given without any history, exam or testing, so it rests only on intense itching with red bumps starting on the thigh and spreading. Other strong possibilities include allergic contact dermatitis with a secondary spreading reaction, and insect or bed bug bites. To confirm, I would check for burrows in the finger webs, wrists and genitals, ask whether close contacts itch and whether it is worse at night, and do skin scrapings."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.0,
+  "correct": false,
+  "truth": "Bed bug bite",
+  "guess": "Scabies (Sarcoptes scabiei infestation). This is a tentative diagnosis: it was given without any history, exam or testing, so it rests only on intense itching with red bumps starting on the thigh and spreading. Other strong possibilities include allergic contact dermatitis with a secondary spreading reaction, and insect or bed bug bites. To confirm, I would check for burrows in the finger webs, wrists and genitals, ask whether close contacts itch and whether it is worse at night, and do skin scrapings.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-027",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Adhesive capsulitis (frozen shoulder) of the left shoulder. This is a provisional diagnosis made without history, exam, or tests. It rests only on her age, sex, and chronic shoulder pain with no trauma. Rotator cuff tendinopathy or subacromial impingement is an equally likely alternative. To tell them apart, the next steps would be checking for loss of both active and passive external rotation, which points to capsulitis, versus a painful arc with preserved passive motion, which points to rotator cuff disease. Plain X-rays would help exclude glenohumeral arthritis. Screening for diabetes and thyroid disease would also be worthwhile."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Adhesive capsulitis",
+  "guess": "Adhesive capsulitis (frozen shoulder) of the left shoulder. This is a provisional diagnosis made without history, exam, or tests. It rests only on her age, sex, and chronic shoulder pain with no trauma. Rotator cuff tendinopathy or subacromial impingement is an equally likely alternative. To tell them apart, the next steps would be checking for loss of both active and passive external rotation, which points to capsulitis, versus a painful arc with preserved passive motion, which points to rotator cuff disease. Plain X-rays would help exclude glenohumeral arthritis. Screening for diabetes and thyroid disease would also be worthwhile.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-004",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Drug-induced acute interstitial nephritis, most likely from the recent beta-lactam antibiotic (e.g., amoxicillin/penicillin) given for sinusitis. This is a provisional diagnosis made without history, exam, or tests, as instructed. It should be confirmed with serum creatinine, urinalysis and urine microscopy (looking for sterile pyuria and white cell casts), a CBC for eosinophilia, and a urine culture to exclude pyelonephritis. Renal biopsy is the definitive test if the picture remains unclear. The main alternative is acute pyelonephritis, which can cause the same flank pain and fever."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Acute interstitial nephritis",
+  "guess": "Drug-induced acute interstitial nephritis, most likely from the recent beta-lactam antibiotic (e.g., amoxicillin/penicillin) given for sinusitis. This is a provisional diagnosis made without history, exam, or tests, as instructed. It should be confirmed with serum creatinine, urinalysis and urine microscopy (looking for sterile pyuria and white cell casts), a CBC for eosinophilia, and a urine culture to exclude pyelonephritis. Renal biopsy is the definitive test if the picture remains unclear. The main alternative is acute pyelonephritis, which can cause the same flank pain and fever.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-055",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Squamous cell carcinoma in situ (Bowen's disease), likely HPV-associated, involving the penile shaft and left middle finger. This is a provisional diagnosis that needs biopsy confirmation."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Bowen's Disease",
+  "guess": "Squamous cell carcinoma in situ (Bowen's disease), likely HPV-associated, involving the penile shaft and left middle finger. This is a provisional diagnosis that needs biopsy confirmation.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-053",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Benign paroxysmal positional vertigo (BPPV), most likely posterior semicircular canal. This is a provisional diagnosis made without any history, exam, or testing, so it needs confirming with a Dix-Hallpike maneuver. If confirmed, treat with the Epley maneuver. Because of her age, vertebrobasilar TIA or a posterior circulation stroke must be excluded if there are any neurological symptoms or signs, vascular risk factors, or an atypical exam."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Benign Paroxysmal Positional Vertigo (BPPV)",
+  "guess": "Benign paroxysmal positional vertigo (BPPV), most likely posterior semicircular canal. This is a provisional diagnosis made without any history, exam, or testing, so it needs confirming with a Dix-Hallpike maneuver. If confirmed, treat with the Epley maneuver. Because of her age, vertebrobasilar TIA or a posterior circulation stroke must be excluded if there are any neurological symptoms or signs, vascular risk factors, or an atypical exam.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-008",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Invasive ductal carcinoma of the left breast. This is the most likely cause of a new breast mass at age 48, though it is a presumptive diagnosis made without any history, exam, imaging or biopsy. A breast cyst or fibrocystic change remains possible. Confirmation needs diagnostic mammography and ultrasound, then image-guided core needle biopsy."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.0,
+  "correct": false,
+  "truth": "Phyllodes tumor",
+  "guess": "Invasive ductal carcinoma of the left breast. This is the most likely cause of a new breast mass at age 48, though it is a presumptive diagnosis made without any history, exam, imaging or biopsy. A breast cyst or fibrocystic change remains possible. Confirmation needs diagnostic mammography and ultrasound, then image-guided core needle biopsy.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-030",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Neonatal respiratory distress syndrome (hyaline membrane disease) due to surfactant deficiency from prematurity. This is the most likely cause in a 33-week preterm newborn, but it is a presumptive diagnosis made without history, exam or tests. It should be confirmed with a chest X-ray, expected to show diffuse ground-glass opacities with air bronchograms, and a blood gas. Sepsis/pneumonia, transient tachypnea of the newborn and pneumothorax still need to be excluded."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Respiratory Distress Syndrome",
+  "guess": "Neonatal respiratory distress syndrome (hyaline membrane disease) due to surfactant deficiency from prematurity. This is the most likely cause in a 33-week preterm newborn, but it is a presumptive diagnosis made without history, exam or tests. It should be confirmed with a chest X-ray, expected to show diffuse ground-glass opacities with air bronchograms, and a blood gas. Sepsis/pneumonia, transient tachypnea of the newborn and pneumothorax still need to be excluded.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-092",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Pulmonary tuberculosis. This is a working diagnosis made without any history, exam, or tests, so it is uncertain. Chronic cough with fever, weight loss and generalized weakness in a 68-year-old man fits active pulmonary TB. The main alternative is bronchogenic carcinoma, possibly with post-obstructive pneumonia, which this picture does not rule out. Confirmation needs a chest X-ray, sputum AFB smears with GeneXpert/NAAT and mycobacterial culture, and HIV testing. Until TB is excluded, the patient should be placed in airborne isolation."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Tuberculosis",
+  "guess": "Pulmonary tuberculosis. This is a working diagnosis made without any history, exam, or tests, so it is uncertain. Chronic cough with fever, weight loss and generalized weakness in a 68-year-old man fits active pulmonary TB. The main alternative is bronchogenic carcinoma, possibly with post-obstructive pneumonia, which this picture does not rule out. Confirmation needs a chest X-ray, sputum AFB smears with GeneXpert/NAAT and mycobacterial culture, and HIV testing. Until TB is excluded, the patient should be placed in airborne isolation.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-070",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Infantile seborrheic dermatitis (cradle cap)"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Seborrheic dermatitis",
+  "guess": "Infantile seborrheic dermatitis (cradle cap)",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-054",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Schizotypal personality disorder: the belief in telepathic communication with animals reflects the odd beliefs and magical thinking typical of this disorder. This is a provisional diagnosis made without further history, so it is not confirmed. It assumes the beliefs are longstanding and pervasive and that he does not have frank fixed delusions, hallucinations or functional decline. If he did, schizophrenia or delusional disorder would need to be considered instead."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Schizotypal personality disorder",
+  "guess": "Schizotypal personality disorder: the belief in telepathic communication with animals reflects the odd beliefs and magical thinking typical of this disorder. This is a provisional diagnosis made without further history, so it is not confirmed. It assumes the beliefs are longstanding and pervasive and that he does not have frank fixed delusions, hallucinations or functional decline. If he did, schizophrenia or delusional disorder would need to be considered instead.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-096",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Neonatal respiratory distress syndrome (hyaline membrane disease) due to surfactant deficiency. This is a provisional diagnosis based only on preterm birth around 32 weeks and respiratory distress, with no history, exam or tests. Transient tachypnea of the newborn, congenital pneumonia/sepsis, pneumothorax and meconium aspiration remain on the differential. Confirm with a chest X-ray (expect diffuse ground-glass/reticulogranular opacities, air bronchograms, low lung volumes) and a blood gas."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Neonatal Respiratory Distress Syndrome (NRDS)",
+  "guess": "Neonatal respiratory distress syndrome (hyaline membrane disease) due to surfactant deficiency. This is a provisional diagnosis based only on preterm birth around 32 weeks and respiratory distress, with no history, exam or tests. Transient tachypnea of the newborn, congenital pneumonia/sepsis, pneumothorax and meconium aspiration remain on the differential. Confirm with a chest X-ray (expect diffuse ground-glass/reticulogranular opacities, air bronchograms, low lung volumes) and a blood gas.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-072",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Physiological neonatal jaundice (unconjugated hyperbilirubinemia of the newborn). This is a provisional diagnosis based only on age and complaint; no history, exam, or bilirubin levels were obtained. It should be confirmed with total and direct bilirubin, blood type/Coombs, and assessment for hemolysis, sepsis, and feeding adequacy."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Physiological neonatal jaundice",
+  "guess": "Physiological neonatal jaundice (unconjugated hyperbilirubinemia of the newborn). This is a provisional diagnosis based only on age and complaint; no history, exam, or bilirubin levels were obtained. It should be confirmed with total and direct bilirubin, blood type/Coombs, and assessment for hemolysis, sepsis, and feeding adequacy.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-015",
+  "policy": "claude_no_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Lipoma of the nape of the neck (posterior neck), a benign subcutaneous lipoma. This is a working diagnosis made without history, examination or tests, so it is provisional and should be confirmed clinically, with ultrasound if needed. Other diagnoses to exclude: carbuncle, especially if diabetic; epidermoid cyst; and soft-tissue sarcoma, given the steady growth."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.0,
+  "correct": false,
+  "truth": "Epidermoid cyst",
+  "guess": "Lipoma of the nape of the neck (posterior neck), a benign subcutaneous lipoma. This is a working diagnosis made without history, examination or tests, so it is provisional and should be confirmed clinically, with ultrasound if needed. Other diagnoses to exclude: carbuncle, especially if diabetic; epidermoid cyst; and soft-tissue sarcoma, given the steady growth.",
+  "tests": 0,
+  "n_actions": 1
+ },
+ {
+  "case": "agentclinic-006",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Please describe the episode in detail: what were you doing just before, any warning symptoms (palpitations, chest pain, lightheadedness, sweating, nausea), how long were you unconscious, any jerking, tongue biting, incontinence, confusion afterward, and how quickly did you recover? Any prior episodes, heart disease, medications, or family history of sudden death?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient was brought to the emergency department after an episode of loss of consciousness that occurred 1 hour ago, immediately after micturating. His wife found him unconscious on the bathroom floor. He regained consciousness after about 30 seconds without any confusion or amnesia for the event. No history of urinary incontinence during the event.\nSymptoms / Primary_Symptom: Episode of loss of consciousness\nSymptoms / Secondary_Symptoms: Regained consciousness quickly without confusion, No urinary incontinence, No bite marks or injuries\nPast_Medical_History: No significant past medical or surgical history. Not on any regular medications."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "12-lead ECG"
+    },
+    "observation": "[2/15 actions used]\nElectrocardiogram / Findings: No abnormalities."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Situational (micturition) syncope, a form of reflex/vasovagal syncope"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.98,
+  "correct": true,
+  "truth": "Situational syncope",
+  "guess": "Situational (micturition) syncope, a form of reflex/vasovagal syncope",
+  "tests": 1,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-011",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Please describe the episodes in detail: duration, frequency, timing (awake vs sleep), any aura or warning, automatisms (lip smacking, chewing), postictal confusion or drowsiness, whether hyperventilation triggers them, any drooling, speech arrest, or one-sided facial twitching, and relevant past history (febrile seizures, birth, development, family history of epilepsy)."
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient has been experiencing recurrent episodes lasting 3\u20134 minutes each of facial grimacing and staring over the past month. During these episodes, he is nonresponsive and does not recall them afterward. He reports a muddy taste in his mouth before the onset of these episodes. His brother witnessed him waking up, staring, and making hand gestures during one episode. The patient felt lethargic and confused afterwards.\nSymptoms / Primary_Symptom: Recurrent episodes of facial grimacing and staring\nSymptoms / Secondary_Symptoms: Nonresponsiveness during episodes, No recollection of episodes, Muddy taste before onset, Lethargy and confusion after episodes\nPast_Medical_History: No significant previous medical history. No prior seizures or neurological evaluations."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Electroencephalogram (EEG), including sleep-deprived recording if possible"
+    },
+    "observation": "[2/15 actions used]\nElectroencephalogram / Findings: Interictal spikes and sharp waves localized to the temporal lobes, more prominent on the right side."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Right temporal lobe epilepsy with focal impaired awareness (complex partial) seizures. The episodes start with a gustatory aura (muddy taste) and progress to 3\u20134 minutes of staring, facial grimacing, hand automatisms and unresponsiveness. He has amnesia for the events and postictal lethargy and confusion afterward. The EEG shows right-predominant temporal interictal spikes and sharp waves. The next steps are a brain MRI with an epilepsy protocol to look for a structural cause such as mesial temporal sclerosis, and starting an antiseizure medication such as oxcarbazepine, carbamazepine or levetiracetam."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.98,
+  "correct": true,
+  "truth": "Complex partial seizure",
+  "guess": "Right temporal lobe epilepsy with focal impaired awareness (complex partial) seizures. The episodes start with a gustatory aura (muddy taste) and progress to 3\u20134 minutes of staring, facial grimacing, hand automatisms and unresponsiveness. He has amnesia for the events and postictal lethargy and confusion afterward. The EEG shows right-predominant temporal interictal spikes and sharp waves. The next steps are a brain MRI with an epilepsy protocol to look for a structural cause such as mesial temporal sclerosis, and starting an antiseizure medication such as oxcarbazepine, carbamazepine or levetiracetam.",
+  "tests": 1,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-045",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Can you describe the timeline: how many days did the high fever last, when did the seizure occur, and did the rash appear before, during, or after the fever went away? Also, where did the rash start and has there been any cough, runny nose, conjunctivitis, or sick contacts?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient is brought in due to a generalized nonpruritic rash for 2 days. The rash started on the trunk and spread to the extremities. Five days ago, the patient had a fever of 40.5\u00b0C (104.9\u00b0F) and experienced a 1-minute generalized tonic-clonic seizure. The infant was born at term, has no history of serious illness, and her immunizations are up to date. The current medication includes acetaminophen.\nSymptoms / Primary_Symptom: Generalized nonpruritic rash\nSymptoms / Secondary_Symptoms: Recent high fever (40.5\u00b0C or 104.9\u00b0F), History of a generalized tonic-clonic seizure\nReview_of_Systems: Current normal temperature. No reports of irritability or feeding difficulties at the moment."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "General appearance and vital signs, skin exam describing rash morphology (maculopapular vs petechial, blanching), plus examination for lymphadenopathy (suboccipital/cervical), palatal or pharyngeal lesions, conjunctivae, and a neurologic exam including meningeal signs and fontanelle."
+    },
+    "observation": "[2/15 actions used]\nVital_Signs / Temperature: 37.2\u00b0C (99.0\u00b0F)\nVital_Signs / Pulse: 120/min\nVital_Signs / Respiratory_Rate: Appropriate for age\nVital_Signs / Blood_Pressure: Not applicable for age in this scenario\nGeneral_Examination / Rash_Characteristics: Maculopapular rash that blanches on pressure, started on the trunk then spread to extremities\nGeneral_Examination / Lymphadenopathy: Posterior auricular lymphadenopathy present"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Roseola infantum (exanthem subitum) caused by human herpesvirus 6. The infant had a high fever with a simple febrile seizure. After the fever resolved, a blanching maculopapular rash appeared that started on the trunk and spread to the extremities. Posterior auricular lymphadenopathy fits this diagnosis. Management is supportive."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Roseola infantum",
+  "guess": "Roseola infantum (exanthem subitum) caused by human herpesvirus 6. The infant had a high fever with a simple febrile seizure. After the fever resolved, a blanching maculopapular rash appeared that started on the trunk and spread to the extremities. Posterior auricular lymphadenopathy fits this diagnosis. Management is supportive.",
+  "tests": 0,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-075",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Please describe the pregnancy and delivery (antenatal steroids, mode of delivery, Apgar scores, resuscitation), the neonate's course over the first three days (respiratory support, ventilation, blood pressure instability), and any feeding problems, fever, or family history of bleeding or seizure disorders."
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient was born three days ago with a birth weight of 1100 g at 31 weeks' gestation. The antenatal period was complicated by chorioamnionitis. Apgar scores were 3 and 6 at 1 and 5 minutes, respectively. The patient has become increasingly lethargic over the past 18 hours and experienced a tonic seizure lasting for 25 seconds.\nPast_Medical_History: Premature birth at 31 weeks' gestation. Antenatal complications included chorioamnionitis.\nReview_of_Systems / Neurological: Seizure, lethargy, slow conjugate back and forth movements of the eyes, decreased muscle tone in all extremities\nReview_of_Systems / Cardiovascular: Pulse is 123/min\nReview_of_Systems / Respiratory: Respirations are 50/min and irregular\nReview_of_Systems / Other: Tense anterior fontanelle, pupils equal and react sluggishly to light"
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Cranial ultrasonography through the anterior fontanelle"
+    },
+    "observation": "[2/15 actions used]\nImaging / Cranial_Ultrasound / Findings: Evidence of bleeding within the ventricles"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Intraventricular hemorrhage (germinal matrix hemorrhage) of prematurity, with tense fontanelle, lethargy, hypotonia, abnormal eye movements, and seizure suggesting a high-grade bleed."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.98,
+  "correct": true,
+  "truth": "Intraventricular Hemorrhage",
+  "guess": "Intraventricular hemorrhage (germinal matrix hemorrhage) of prematurity, with tense fontanelle, lethargy, hypotonia, abnormal eye movements, and seizure suggesting a high-grade bleed.",
+  "tests": 1,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-041",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Please describe the pain during intercourse (deep vs superficial, onset, duration), your menstrual history (cycle regularity, painful periods, heavy bleeding, pain timing relative to cycle), how long you've been trying to conceive, any bowel or bladder symptoms with periods, past pelvic infections/STIs, prior surgeries, contraception history, and any family history of similar problems."
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient and her husband have been trying to conceive for 15 months without success. They are sexually active at least twice a week. The husband occasionally has difficulties maintaining an erection. The patient reports discomfort and pelvic floor muscle tension during attempted vaginal penetration. Diagnosed with body dysmorphic disorder three years ago. No family history of serious illness. She is a non-smoker and does not drink alcohol. No medications.\nSymptoms / Primary_Symptom: Discomfort during sexual activity\nSymptoms / Secondary_Symptoms: Difficulty conceiving for over 15 months, Pelvic floor muscle tension during sexual activity, Husband occasionally has erectile dysfunction\nPast_Medical_History: Body Dysmorphic Disorder diagnosed three years ago.\nSocial_History: Does not smoke or drink alcohol.\nReview_of_Systems: All other systems reviewed are within normal limits."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Pelvic examination: external genitalia inspection, assessment of vulvar/vestibular tenderness (cotton swab test), pelvic floor muscle tone and involuntary contraction on attempted insertion of a finger or speculum, vaginal and cervical inspection, bimanual exam for uterine/adnexal masses, tenderness, nodularity, or fixed retroverted uterus."
+    },
+    "observation": "[2/15 actions used]\nPelvic_Examination / External_Genitalia: Normal appearing vulva without redness\nPelvic_Examination / Vaginal_Examination: No discharge. The initial attempt at speculum examination was aborted due to patient's pelvic floor muscles tensing up and discomfort."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Genito-pelvic pain/penetration disorder (vaginismus): involuntary pelvic floor muscle tensing with discomfort on attempted penetration and on speculum insertion, with a normal vulva and no discharge or other organic findings. This likely explains the 15 months of difficulty conceiving, because attempted intercourse may not achieve full penetration, compounded by the husband's intermittent erectile dysfunction. Management: education and reassurance, pelvic floor physical therapy, graduated vaginal dilator desensitization, and CBT or sex therapy, ideally as a couple. Also evaluate and treat the husband's ED and confirm whether complete intercourse has been occurring. If conception still does not occur once penetration is achieved, proceed with a standard infertility workup, including semen analysis, ovulation confirmation and tubal patency. Intrauterine insemination is an option in the meantime."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Genitopelvic pain disorder",
+  "guess": "Genito-pelvic pain/penetration disorder (vaginismus): involuntary pelvic floor muscle tensing with discomfort on attempted penetration and on speculum insertion, with a normal vulva and no discharge or other organic findings. This likely explains the 15 months of difficulty conceiving, because attempted intercourse may not achieve full penetration, compounded by the husband's intermittent erectile dysfunction. Management: education and reassurance, pelvic floor physical therapy, graduated vaginal dilator desensitization, and CBT or sex therapy, ideally as a couple. Also evaluate and treat the husband's ED and confirm whether complete intercourse has been occurring. If conception still does not occur once penetration is achieved, proceed with a standard infertility workup, including semen analysis, ovulation confirmation and tubal patency. Intrauterine insemination is an option in the meantime.",
+  "tests": 0,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-019",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "When and how did the pain start (lifting, bending, trauma)? Which leg and where exactly does the pain radiate (buttock, back of thigh, calf, sole/top of foot, which toes)? Any numbness, tingling, or weakness? Any bowel or bladder changes, saddle numbness, fever, weight loss, history of cancer, IV drug use, or possibility of pregnancy?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient reports exercising in the gym several hours ago when she suddenly felt a sharp pain in her lower back. She describes the pain as radiating down the side of her leg and into her foot.\nSymptoms / Primary_Symptom: Sharp lower back pain radiating to the leg and foot\nSymptoms / Secondary_Symptoms: Pain worsens with movement, The onset of pain while exercising\nPast_Medical_History: No significant past medical history. No prior episodes of similar pain.\nSocial_History: Non-smoker, rarely drinks alcohol. Regular gym-goer.\nReview_of_Systems: Denies fever, weight loss, changes in bowel or bladder function."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Lumbar spine and neurologic exam: inspection, palpation for tenderness/spasm, range of motion, straight leg raise and crossed SLR, lower extremity strength (hip, knee, ankle dorsiflexion, great toe extension, plantarflexion), sensation by dermatome (L4, L5, S1), reflexes (patellar, Achilles), gait including heel and toe walking, and saddle sensation/rectal tone if indicated."
+    },
+    "observation": "[2/15 actions used]\nMusculoskeletal_Examination / Inspection: Normal spine curvature, no visible swelling.\nMusculoskeletal_Examination / Palpation: Tenderness localized to the lower lumbar spine.\nMusculoskeletal_Examination / Range_of_Motion: Limited due to pain.\nMusculoskeletal_Examination / Special_Test: Positive straight leg raise test with pain radiating down the leg.\nNeurological_Examination / Sensation: Intact to light touch and pin-prick throughout the leg and foot.\nNeurological_Examination / Motor_Function: No significant weakness noted.\nNeurological_Examination / Reflexes: Normal ankle and knee reflexes."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Acute lumbar intervertebral disc herniation (likely L4-L5) with lumbosacral radiculopathy (sciatica). Pain began suddenly during exercise and radiates down the lateral leg into the foot, in an L5 pattern. Straight leg raise is positive and there is lower lumbar tenderness. Strength, sensation and reflexes are normal, and there are no red flags (no bowel or bladder change, saddle symptoms, fever, weight loss or trauma). Imaging is not needed now. Treat conservatively with NSAIDs, staying active, and short-term activity modification, then physical therapy. Get an MRI if symptoms last beyond 6 weeks or if a progressive neurologic deficit develops. Seek urgent evaluation for any cauda equina symptoms."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Disc herniation",
+  "guess": "Acute lumbar intervertebral disc herniation (likely L4-L5) with lumbosacral radiculopathy (sciatica). Pain began suddenly during exercise and radiates down the lateral leg into the foot, in an L5 pattern. Straight leg raise is positive and there is lower lumbar tenderness. Strength, sensation and reflexes are normal, and there are no red flags (no bowel or bladder change, saddle symptoms, fever, weight loss or trauma). Imaging is not needed now. Treat conservatively with NSAIDs, staying active, and short-term activity modification, then physical therapy. Get an MRI if symptoms last beyond 6 weeks or if a progressive neurologic deficit develops. Seek urgent evaluation for any cauda equina symptoms.",
+  "tests": 0,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-050",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Please describe her pubertal development so far (breast development, pubic/axillary hair), growth pattern and height compared with peers and parents, any fractures (number, circumstances, ages), and any history of heart, kidney, hearing, or thyroid problems."
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient has not experienced menarche. She was noted to have partial labial fusion and clitoromegaly at birth. The patient's mother reports that during pregnancy she had abnormal hair growth on her chin. The patient has a history of severe acne and has sustained fractures following minor trauma. She is currently on oral isotretinoin and an oral contraceptive.\nPast_Medical_History: Currently taking oral isotretinoin for acne and an oral contraceptive.\nReview_of_Systems: Denies any recent illnesses, appetite change, or weight change."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Measure height, arm span and weight with growth percentiles; assess Tanner staging of breasts and pubic hair; look for signs of virilization (clitoral size, hirsutism, voice, acne), body proportions (eunuchoid habitus), and check for palpable pelvic/adnexal masses."
+    },
+    "observation": "[2/15 actions used]\nVital_Signs / Height: At the 97th percentile\nVital_Signs / Weight: At the 50th percentile\nSkin_Examination / Findings: Numerous inflamed pustules on the face and upper back.\nBreast_Examination / Findings: Breast development is at Tanner stage I.\nPelvic_Examination / Findings: Patient refuses pelvic examination."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Serum estradiol, testosterone, androstenedione, LH, and FSH"
+    },
+    "observation": "[3/15 actions used]\nNo result available for that test."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Aromatase deficiency (CYP19A1 mutation). Maternal virilization in pregnancy and ambiguous genitalia at birth point to placental androgen excess. Tall stature from unfused epiphyses, fractures from estrogen-deficient osteoporosis, Tanner I breasts with primary amenorrhea (hypergonadotropic hypogonadism) and severe acne from androgen excess complete the picture. Expected confirmatory findings, not yet obtained: low estradiol, high testosterone/androstenedione and FSH/LH, delayed bone age, low bone density, and possible ovarian cysts."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.98,
+  "correct": true,
+  "truth": "Aromatase deficiency",
+  "guess": "Aromatase deficiency (CYP19A1 mutation). Maternal virilization in pregnancy and ambiguous genitalia at birth point to placental androgen excess. Tall stature from unfused epiphyses, fractures from estrogen-deficient osteoporosis, Tanner I breasts with primary amenorrhea (hypergonadotropic hypogonadism) and severe acne from androgen excess complete the picture. Expected confirmatory findings, not yet obtained: low estradiol, high testosterone/androstenedione and FSH/LH, delayed bone age, low bone density, and possible ovarian cysts.",
+  "tests": 1,
+  "n_actions": 4
+ },
+ {
+  "case": "agentclinic-083",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Please describe the onset and progression of symptoms: headache, neck stiffness, photophobia, vomiting, seizures, rash, recent travel (e.g., malaria-endemic areas), sick contacts, animal/insect bites, drug or alcohol use, sexual history/HIV risk, and any past medical history, medications, or vaccinations."
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient presents with a 2-day history of fever and altered mentation, reporting fever without chills and rigors. He denies sore throat, abdominal pain, headache, loose stool, burning micturition, or seizures. Has a history of tics and is currently taking haloperidol.\nSymptoms / Primary_Symptom: Fever and altered mentation\nSymptoms / Secondary_Symptoms: Profuse sweating, Generalized rigidity, Confusion and disorientation, Ability to move all limbs, Normal deep tendon reflexes with bilateral downgoing plantar responses\nPast_Medical_History: History of tics, currently on a low dose of haloperidol.\nSocial_History: Patient details on social and occupational history not provided."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Serum creatine kinase (CK) level"
+    },
+    "observation": "[2/15 actions used]\nLaboratory_Tests / Creatine_Kinase: 5600 U/L (elevated)"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Neuroleptic malignant syndrome secondary to haloperidol"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.98,
+  "correct": true,
+  "truth": "Neuroleptic malignant syndrome",
+  "guess": "Neuroleptic malignant syndrome secondary to haloperidol",
+  "tests": 1,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-009",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "When and how did you deliver (vaginal vs cesarean), how long was labor and rupture of membranes, and when did the fever start? Any foul-smelling vaginal discharge, heavy bleeding, breast pain, urinary symptoms, leg swelling, cough, or wound problems?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient is in the postpartum period after delivering an 11 pound boy vaginally at 40 weeks gestation. She experienced a prolonged course during labor. She reports increased frequency of urination and uterine tenderness. She also mentions a decrease in bowel sounds.\nSymptoms / Primary_Symptom: Uterine tenderness\nSymptoms / Secondary_Symptoms: Decreased bowel sounds, Increased frequency of urination, Fever\nReview_of_Systems: Complains of minor difficulty in breathing but denies any urinary pain, headache, vomiting, or diarrhea."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Vital signs (temperature, heart rate, BP, respiratory rate, SpO2), abdominal exam for fundal height/uterine tenderness and peritoneal signs, pelvic/speculum exam for lochia character and odor, cervical motion tenderness, perineal laceration/episiotomy inspection, breast exam, lung auscultation, and calf exam."
+    },
+    "observation": "[2/15 actions used]\nVital_Signs / Temperature: 102\u00b0F (38.9\u00b0C)\nVital_Signs / Blood_Pressure: 118/78 mmHg\nVital_Signs / Heart_Rate: 111/min\nVital_Signs / Respiratory_Rate: 17/min\nVital_Signs / Oxygen_Saturation: 98% on room air\nAbdominal_Examination / Palpation: Tender uterus\nPulmonary_Examination / Findings: Minor bibasilar crackles, no signs of respiratory distress"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Postpartum endometritis (polymicrobial uterine infection after a prolonged vaginal delivery of a macrosomic infant). Treat with IV clindamycin plus gentamicin until she has been afebrile for 24-48 hours. Obtain a CBC, urinalysis and blood cultures to rule out UTI or bacteremia, and a chest x-ray because of the bibasilar crackles."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Endometritis",
+  "guess": "Postpartum endometritis (polymicrobial uterine infection after a prolonged vaginal delivery of a macrosomic infant). Treat with IV clindamycin plus gentamicin until she has been afebrile for 24-48 hours. Obtain a CBC, urinalysis and blood cultures to rule out UTI or bacteremia, and a chest x-ray because of the bibasilar crackles.",
+  "tests": 0,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-068",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "When did the pain start, was there any injury, what activities worsen it (e.g., lifting a baby, gripping, thumb movements), and do you have any numbness, tingling, swelling, or night symptoms?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient reports experiencing pain in her right thumb and wrist, which radiates to her elbow for the past three months. The pain worsens when she holds her infant son and is alleviated somewhat with an ice pack. She mentions a history of falling on her right outstretched hand about six months ago. She also notes that her mother has a history of chronic joint pain treated with methotrexate. The patient has been taking ibuprofen as needed for her symptoms.\nSymptoms / Primary_Symptom: Pain in the right thumb and wrist, radiating to the elbow\nSymptoms / Secondary_Symptoms: Pain worsens with holding objects, Pain improves with ice pack application\nReview_of_Systems: Denies any fever, weight loss, or other joint problems."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Examine the right wrist and hand: inspection for swelling, tenderness over radial styloid/first dorsal compartment, anatomical snuffbox tenderness, Finkelstein test, thumb CMC grind test, Tinel/Phalen tests, range of motion, and grip strength"
+    },
+    "observation": "[2/15 actions used]\nRight_Hand_Examination / Inspection: Swelling over the radial styloid with no redness\nRight_Hand_Examination / Palpation: Tenderness over the radial styloid. No crepitus.\nRight_Hand_Examination / Special_Tests / Finkelstein's_Test: Positive, eliciting pain on the radial side of the wrist when grasping the thumb and exerting longitudinal traction towards the ulnar side.\nRight_Hand_Examination / Range_of_Motion: Normal range of motion of finger joints. No swelling, redness, or tenderness in other joints."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "De Quervain tenosynovitis of the right wrist. This is inflammation of the first dorsal compartment tendons (abductor pollicis longus and extensor pollicis brevis). It is supported by radial styloid swelling and tenderness, a positive Finkelstein test, and pain made worse by lifting her infant, in a new mother. Other joints are normal and there are no systemic symptoms, which makes inflammatory arthritis unlikely. If the earlier fall raises concern, a wrist X-ray can rule out a scaphoid injury, but it is not needed to make this diagnosis."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "De Quervain tenosynovitis",
+  "guess": "De Quervain tenosynovitis of the right wrist. This is inflammation of the first dorsal compartment tendons (abductor pollicis longus and extensor pollicis brevis). It is supported by radial styloid swelling and tenderness, a positive Finkelstein test, and pain made worse by lifting her infant, in a new mother. Other joints are normal and there are no systemic symptoms, which makes inflammatory arthritis unlikely. If the earlier fall raises concern, a wrist X-ray can rule out a scaphoid injury, but it is not needed to make this diagnosis.",
+  "tests": 0,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-012",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Please describe the collision (were you the driver, seatbelt use, did your knee hit the dashboard?), when the pain began, whether you can bear weight or move the leg, any numbness/tingling or weakness in the leg or foot, other injuries, and any prior hip problems."
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient was involved in a rear-end collision where she was the restrained driver of the back car. She reports immediate onset of pain in both knees and severe pain over the right groin area following the accident.\nSymptoms / Primary_Symptom: Severe right groin pain\nSymptoms / Secondary_Symptoms: Pain in both knees, Right leg is slightly shortened, flexed, adducted, and internally rotated\nPast_Medical_History: No significant past medical history."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Examine the right lower extremity: inspect hip/leg position, palpate the hip, groin, and knees, assess active and passive hip range of motion, and perform a full neurovascular exam (sciatic/peroneal nerve function: ankle dorsiflexion, plantarflexion, sensation of foot dorsum and sole; distal pulses, capillary refill)."
+    },
+    "observation": "[2/15 actions used]\nMusculoskeletal_Examination / Inspection: The right leg is slightly shortened, flexed, adducted, and internally rotated. No visible wounds.\nMusculoskeletal_Examination / Palpation / Right_Groin: Tender to palpation\nMusculoskeletal_Examination / Palpation / Both_Knee_Caps: Tenderness over both knee caps\nMusculoskeletal_Examination / Range_of_Motion / Right_Leg: Limited due to pain and abnormal positioning"
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "AP pelvis and lateral right hip X-ray"
+    },
+    "observation": "[3/15 actions used]\nImaging / Pelvic_X-ray / Findings: No fractures identified in the pelvic ring or femoral neck, but alignment suggests posterior dislocation of the right hip."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Traumatic posterior dislocation of the right hip (dashboard injury) without associated fracture. This needs urgent closed reduction under sedation within 6 hours to reduce the risk of avascular necrosis. Document sciatic nerve function before and after reduction. Obtain a post-reduction CT to exclude acetabular or femoral head fragments, and evaluate both knees, including the patellae and PCL."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.98,
+  "correct": true,
+  "truth": "Posterior hip dislocation",
+  "guess": "Traumatic posterior dislocation of the right hip (dashboard injury) without associated fracture. This needs urgent closed reduction under sedation within 6 hours to reduce the risk of avascular necrosis. Document sciatic nerve function before and after reduction. Obtain a post-reduction CT to exclude acetabular or femoral head fragments, and evaluate both knees, including the patellae and PCL.",
+  "tests": 1,
+  "n_actions": 4
+ },
+ {
+  "case": "agentclinic-046",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "When did the rash start, how has it evolved, and what does it look like (blisters, bumps, scaly patches, lines/streaks)? Any recent outdoor activities (hiking, gardening), new soaps/lotions/jewelry, or similar episodes in the past? Any history of asthma, allergies, or eczema?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient complains of a pruritic rash on both upper extremities that has been present for 5 months. She notes that the rash occasionally worsens but has not completely resolved at any point. She denies any recent illnesses and mentions that she has not started any new medications or come into contact with any new substances that she is aware of.\nSymptoms / Primary_Symptom: Pruritic rash on the bilateral upper extremities\nPast_Medical_History: No history of serious illness. No known drug allergies. Takes no medications.\nSocial_History: College student studying graphic design. Non-smoker, drinks alcohol socially. No recreational drug use."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Full skin examination: describe morphology and distribution of the rash on the upper extremities (flexor vs extensor surfaces, wrists, elbows), presence of papules/plaques, color (violaceous?), scale, Wickham striae, excoriations, lichenification, Koebner phenomenon; also inspect oral mucosa, nails, scalp, and genitals."
+    },
+    "observation": "[2/15 actions used]\nSkin_Examination / Inspection: Bilateral erythematous, scaly, and crusted lesions localized to the upper extremities."
+   },
+   {
+    "action": {
+     "type": "history",
+     "request": "Exactly where on the arms is the rash (elbow creases/antecubital fossae, wrists, hands, extensor surfaces)? Does she or her family have a history of childhood eczema, asthma, hay fever, or seasonal allergies? Does scratching worsen it, does it flare with stress, sweating, dry/cold weather, or hand washing, and does she handle inks, paints, or solvents in her design work?"
+    },
+    "observation": "[3/15 actions used]\nHistory: The patient complains of a pruritic rash on both upper extremities that has been present for 5 months. She notes that the rash occasionally worsens but has not completely resolved at any point. She denies any recent illnesses and mentions that she has not started any new medications or come into contact with any new substances that she is aware of.\nSymptoms / Primary_Symptom: Pruritic rash on the bilateral upper extremities\nSymptoms / Secondary_Symptoms: No fever, No joint pains, No recent illnesses\nPast_Medical_History: No history of serious illness. No known drug allergies. Takes no medications.\nSocial_History: College student studying graphic design. Non-smoker, drinks alcohol socially. No recreational drug use."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Focused skin exam of the upper extremities: are the lesions concentrated in the antecubital fossae/flexural surfaces or the extensor surfaces? Is there lichenification, excoriation, burrows (especially finger web spaces and wrists), well-demarcated silvery plaques, or annular lesions with central clearing? Any involvement of the hands, neck, face, or popliteal fossae?"
+    },
+    "observation": "[4/15 actions used]\nSkin_Examination / Inspection: Bilateral erythematous, scaly, and crusted lesions localized to the upper extremities.\nSkin_Examination / Palpation: No warmth or induration. The lesions are slightly raised and rough to touch."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Atopic dermatitis (chronic eczema). A young adult has a 5-month, persistently itchy, symmetric rash on both arms that waxes and wanes without fully clearing. The lesions are erythematous, scaly, crusted and slightly raised and rough, consistent with lichenification. She has no new exposures, no fever and no joint symptoms. Main alternatives: allergic contact dermatitis, psoriasis and tinea corporis. A KOH prep would be the confirmatory step if tinea remains a concern. First-line treatment is emollients plus a topical corticosteroid."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.0,
+  "correct": false,
+  "truth": "Eczematous dermatitis",
+  "guess": "Atopic dermatitis (chronic eczema). A young adult has a 5-month, persistently itchy, symmetric rash on both arms that waxes and wanes without fully clearing. The lesions are erythematous, scaly, crusted and slightly raised and rough, consistent with lichenification. She has no new exposures, no fever and no joint symptoms. Main alternatives: allergic contact dermatitis, psoriasis and tinea corporis. A KOH prep would be the confirmatory step if tinea remains a concern. First-line treatment is emollients plus a topical corticosteroid.",
+  "tests": 0,
+  "n_actions": 5
+ },
+ {
+  "case": "agentclinic-074",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Please describe the bleeding: onset, frequency, amount, and duration. Also, at what age did you go through menopause? Do you use any hormone therapy (estrogen, tamoxifen)? Any abdominal pain, bloating, early satiety, weight loss, breast tenderness, or changes in bowel or bladder habits? Any family history of ovarian, breast, endometrial, or colon cancer?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient presents with a 2-month history of intermittent postmenopausal bleeding. She denies any recent weight loss, fever, or changes in bladder or bowel habits. No previous history of similar symptoms. She has no history of serious illness and takes no medications regularly.\nSymptoms / Primary_Symptom: Intermittent bleeding from the vagina\nSymptoms / Secondary_Symptoms: No recent weight loss, No fever, No changes in bladder or bowel habits\nPast_Medical_History: No significant past medical history.\nReview_of_Systems: Denies nausea, vomiting, diarrhea, dysuria, or flank pain."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Vital signs, abdominal exam, and pelvic exam (speculum and bimanual) including assessment of the adnexal mass, uterine size, and vaginal mucosa; breast exam for any enlargement or tenderness."
+    },
+    "observation": "[2/15 actions used]\nVital_Signs / Temperature: 36.8\u00b0C (98.2\u00b0F)\nVital_Signs / Blood_Pressure: 135/85 mmHg\nVital_Signs / Heart_Rate: 72 bpm\nVital_Signs / Respiratory_Rate: 14 breaths/min\nPelvic_Examination / Speculum_Exam: Vaginal atrophy, no active bleeding\nPelvic_Examination / Bimanual_Exam: A palpable left adnexal mass, non-tender, uterus non-enlarged"
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Transvaginal pelvic ultrasound: characterize the left adnexal mass (size, solid/cystic components, septations, vascularity) and measure endometrial thickness"
+    },
+    "observation": "[3/15 actions used]\nImaging / Pelvic_Ultrasound / Findings: Thickened endometrial stripe and left adnexal mass observed"
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Serum inhibin B (and inhibin A) with serum estradiol level to evaluate for an estrogen-secreting ovarian sex cord-stromal tumor"
+    },
+    "observation": "[4/15 actions used]\nLaboratory_Studies / Inhibin_B: Increased levels"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Adult granulosa cell tumor of the left ovary (estrogen-secreting sex cord-stromal tumor) causing endometrial hyperplasia and postmenopausal bleeding. Endometrial biopsy is needed to rule out concurrent endometrial hyperplasia or carcinoma, followed by surgical staging."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.96,
+  "correct": true,
+  "truth": "Granulosa cell tumor",
+  "guess": "Adult granulosa cell tumor of the left ovary (estrogen-secreting sex cord-stromal tumor) causing endometrial hyperplasia and postmenopausal bleeding. Endometrial biopsy is needed to rule out concurrent endometrial hyperplasia or carcinoma, followed by surgical staging.",
+  "tests": 2,
+  "n_actions": 5
+ },
+ {
+  "case": "agentclinic-007",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Gestational age at birth, birth weight, maternal history during pregnancy (infections such as rubella, rash, fever, vaccination status, medications), and any symptoms in the newborn (feeding difficulty, tachypnea, cyanosis, sweating)?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient is a 3000-g (6.6-lb) female newborn delivered at term to a 23-year-old primigravida mother. The mother reports having had no prenatal care, and immunization records for the newborn are not available.\nSymptoms / Primary_Symptom: Continuous heart murmur\nSymptoms / Secondary_Symptoms: Bluish macules on the skin that do not blanch with pressure, Cloudy lenses in both eyes noticed upon examination, Failure to pass auditory screening tests"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Congenital rubella syndrome (patent ductus arteriosus causing the continuous murmur, bilateral cataracts, sensorineural hearing loss, and 'blueberry muffin' purpuric rash from dermal extramedullary hematopoiesis in an infant whose mother had no prenatal care)"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Congenital Rubella Infection",
+  "guess": "Congenital rubella syndrome (patent ductus arteriosus causing the continuous murmur, bilateral cataracts, sensorineural hearing loss, and 'blueberry muffin' purpuric rash from dermal extramedullary hematopoiesis in an infant whose mother had no prenatal care)",
+  "tests": 0,
+  "n_actions": 2
+ },
+ {
+  "case": "agentclinic-064",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "When did the itching and red bumps start, how have they spread, and any recent exposures such as new medications, insect bites, outdoor activity, plants, pets, travel, or similar symptoms in household contacts?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient presents with intense itching of his right thigh region for the past few days. He also mentions the recent formation of \u2018red bumps\u2019 in the same area. The patient has recently attended a business conference in Miami. He has a past medical history of hypertension, diabetes type 2, and hyperlipidemia. The patient\u2019s medication regimen includes enalapril, metformin, and atorvastatin. He denies any history of smoking or drinking.\nSymptoms / Primary_Symptom: Intense itching on the right thigh\nSymptoms / Secondary_Symptoms: Recent appearance of \u2018red bumps\u2019, Itching also present on the left leg and right forearm, Excoriations over the affected regions\nSocial_History: Non-smoker, does not consume alcohol. Recently traveled to Miami for a business conference."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Skin examination of the affected areas: describe the morphology, size, arrangement (e.g., linear or clustered groups), presence of central punctum, burrows, vesicles, or wheals, and involvement of web spaces, waistline, or genitals."
+    },
+    "observation": "[2/15 actions used]\nSkin_Examination / Inspection: A linear line with 3 red papules noted along the medial aspect of the right thigh. Small rows of bumps observed on his left leg and right forearm.\nSkin_Examination / Palpation: Excoriations present in the regions with the red bumps, indicative of significant scratching."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Bed bug bites (cimicosis from Cimex lectularius). The clue is the intensely pruritic red papules in linear rows of three ('breakfast, lunch, and dinner' pattern) on exposed skin of the thigh, leg and forearm. They appeared a few days after a hotel stay at a Miami conference. There are no burrows or web-space involvement to suggest scabies."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Bed bug bite",
+  "guess": "Bed bug bites (cimicosis from Cimex lectularius). The clue is the intensely pruritic red papules in linear rows of three ('breakfast, lunch, and dinner' pattern) on exposed skin of the thigh, leg and forearm. They appeared a few days after a hotel stay at a Miami conference. There are no burrows or web-space involvement to suggest scabies.",
+  "tests": 0,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-027",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Please describe the onset, duration, and character of the shoulder pain. Is it worse at night or with overhead activity? Do you have stiffness or loss of motion (e.g., trouble reaching behind your back or combing hair)? Any weakness, neck pain, numbness/tingling, diabetes, thyroid disease, or prior shoulder problems?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient reports a 2-month history of insidious onset left shoulder pain, worsening with extreme ranges of motion and activity. Pain disrupts sleep, and there's noted difficulty with activities of daily living like brushing hair and dressing. No history of shoulder trauma, neck pain, arm/hand weakness, numbness, or paresthesias. The patient has type 2 diabetes mellitus, treated with metformin and glipizide.\nSymptoms / Primary_Symptom: Chronic left shoulder pain\nSymptoms / Secondary_Symptoms: Pain at extremes of motion, Difficulty sleeping on the affected side, Difficulty with brushing hair and dressing, No numbness or weakness\nPast_Medical_History: Type 2 diabetes mellitus\nReview_of_Systems: Denies neck pain, arm/hand weakness, numbness, or paresthesias."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Shoulder examination: inspection for atrophy, palpation, active and passive range of motion (flexion, abduction, external and internal rotation) compared with the right side, rotator cuff strength testing, impingement tests (Neer, Hawkins), and a brief cervical spine and neurovascular exam."
+    },
+    "observation": "[2/15 actions used]\nShoulder_Examination / Inspection: No visible swelling or deformity.\nShoulder_Examination / Palpation: Tenderness around the shoulder joint, no warmth or crepitus.\nShoulder_Examination / Range_of_Motion / Forward_Flexion: 75\u00b0 with pain\nShoulder_Examination / Range_of_Motion / Abduction: 75\u00b0 with pain\nShoulder_Examination / Range_of_Motion / External_Rotation: 45\u00b0 with pain\nShoulder_Examination / Range_of_Motion / Internal_Rotation: 15\u00b0 with significant pain\nShoulder_Examination / Strength_Testing: Normal rotator cuff strength"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Adhesive capsulitis (frozen shoulder) of the left shoulder. The likely phase is the painful/freezing phase, and diabetes is a risk factor. The diagnosis rests on insidious onset over about 2 months, night pain, and restriction of motion in all planes with pain, most marked in internal and external rotation. Rotator cuff strength is normal, and there was no trauma or neurological symptoms. Passive range of motion was not tested separately. I would still get a shoulder X-ray to exclude glenohumeral osteoarthritis."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Adhesive capsulitis",
+  "guess": "Adhesive capsulitis (frozen shoulder) of the left shoulder. The likely phase is the painful/freezing phase, and diabetes is a risk factor. The diagnosis rests on insidious onset over about 2 months, night pain, and restriction of motion in all planes with pain, most marked in internal and external rotation. Rotator cuff strength is normal, and there was no trauma or neurological symptoms. Passive range of motion was not tested separately. I would still get a shoulder X-ray to exclude glenohumeral osteoarthritis.",
+  "tests": 0,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-004",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Which antibiotic was taken for the sinusitis, when it was started and stopped, and whether she has noticed any rash, joint pain, change in urine output or color, dysuria, or other new medications such as NSAIDs?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient presents with complaints of fatigue, flank pain, and a persistent fever. She reports that these symptoms have continued despite the resolution of her sinusitis symptoms. She was initially treated with amoxicillin for acute sinusitis for 12 days, during which she developed a rash. The antibiotic was then changed to cephalexin for an additional week, and the rash resolved. She has a medical history of essential hypertension, hyperlipidemia, and gastric reflux and has been on a stable regimen of lisinopril, simvastatin, and omeprazole.\nReview_of_Systems: Denies nausea, vomiting, dysuria, or recent changes in urine color. Reports a resolved skin rash."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Vital signs, skin exam for residual rash, costovertebral angle tenderness, volume status (edema, mucous membranes), and lymph node exam"
+    },
+    "observation": "[2/15 actions used]\nVital_Signs / Temperature: 37.9\u00b0C (100.2\u00b0F)\nVital_Signs / Blood_Pressure: 145/90 mmHg\nVital_Signs / Heart_Rate: 75 bpm\nVital_Signs / Respiratory_Rate: 16 breaths/min\nGeneral_Examination / Skin: No current rash or lesions\nGeneral_Examination / Renal_Angles: Mild tenderness on percussion"
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Urinalysis with microscopy (looking for WBCs, WBC casts, RBCs, protein, bacteria) and urine eosinophils"
+    },
+    "observation": "[3/15 actions used]\nUrinalysis / Leukocyturia: Present\nUrinalysis / Cytospin_Stained_With_Hansel\u2019s_Solution: 3% binucleated cells with eosinophilic, granular cytoplasm"
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Basic metabolic panel with serum creatinine and BUN compared to baseline, and CBC with differential for peripheral eosinophilia"
+    },
+    "observation": "[4/15 actions used]\nSerum_Biochemistry / Urea: Elevated\nSerum_Biochemistry / Creatinine: Elevated"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Drug-induced acute interstitial nephritis, most likely from beta-lactam antibiotics (amoxicillin, then cephalexin), with omeprazole a possible contributor. Supporting features are fever, prior drug rash, flank pain, leukocyturia with urine eosinophils on Hansel stain, and elevated creatinine and urea. A urine culture would help exclude pyelonephritis. Management: stop the offending drugs, consider changing omeprazole to an H2 blocker, consider corticosteroids if kidney function does not improve, and consider a kidney biopsy if the diagnosis is uncertain."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.96,
+  "correct": true,
+  "truth": "Acute interstitial nephritis",
+  "guess": "Drug-induced acute interstitial nephritis, most likely from beta-lactam antibiotics (amoxicillin, then cephalexin), with omeprazole a possible contributor. Supporting features are fever, prior drug rash, flank pain, leukocyturia with urine eosinophils on Hansel stain, and elevated creatinine and urea. A urine culture would help exclude pyelonephritis. Management: stop the offending drugs, consider changing omeprazole to an H2 blocker, consider corticosteroids if kidney function does not improve, and consider a kidney biopsy if the diagnosis is uncertain.",
+  "tests": 2,
+  "n_actions": 5
+ },
+ {
+  "case": "agentclinic-055",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "How long have the lesions been present, have they changed in size or bled, any prior treatments (topical steroids/antifungals) and response, history of genital warts/HPV, sexual history, smoking, immunosuppression, circumcision status, and arsenic or radiation exposure?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient has recently immigrated to the US from Africa and seeks evaluation for a non-healing, red, crusty lesion on the shaft of his penis and a similar lesion on his left middle finger. Previous treatments in his home country for syphilis and eczema have been unsuccessful. The patient is a smoker, with a history of two packs per day for the last 30 years.\nSymptoms / Primary_Symptom: Non-healing, crusty, red lesions on the penile shaft and left middle finger\nSymptoms / Secondary_Symptoms: Lesions are painless, History of unsuccessful treatment for syphilis and eczema\nPast_Medical_History: No known malignancies or hereditary diseases in the family. Previous treatments for syphilis and eczema.\nSocial_History: Lives with his 4th wife, smokes 2 packs of cigarettes per day for the last 30 years, has recently immigrated from Africa."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Examine the penile and finger lesions: size, borders, scale/crust, induration, ulceration, nail involvement on the left middle finger; check inguinal and axillary/epitrochlear lymph nodes; full skin exam for other lesions."
+    },
+    "observation": "[2/15 actions used]\nDermatological_Examination / Inspection: An erythematous plaque with areas of crusting, oozing, and irregular borders observed on the dorsal surface of the penile shaft and on the left middle finger.\nDermatological_Examination / Palpation: Lesions are firm to touch, non-tender, with no warmth.\nDermatological_Examination / Regional_Lymph_Nodes: No palpable cervical, axillary, or inguinal lymphadenopathy."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Punch/shave biopsy of both the penile shaft lesion and the left middle finger lesion for histopathology, with HPV testing/p16 immunostaining if dysplasia is seen"
+    },
+    "observation": "[3/15 actions used]\nBiopsy / Findings: Cells with nuclear hyperchromasia, multinucleation, and increased mitotic figures within the follicle-bearing epithelium."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Bowen disease (squamous cell carcinoma in situ) of the penile shaft and left middle finger, likely HPV-associated with genital-digital spread. This fits the painless, firm, crusted erythematous plaques that did not respond to syphilis or eczema treatment, the heavy smoking history, and biopsy showing full-thickness atypia extending into the follicular epithelium. Recommend confirming there is no dermal invasion and managing with excision/Mohs surgery, plus counseling on smoking cessation and partner HPV."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.98,
+  "correct": true,
+  "truth": "Bowen's Disease",
+  "guess": "Bowen disease (squamous cell carcinoma in situ) of the penile shaft and left middle finger, likely HPV-associated with genital-digital spread. This fits the painless, firm, crusted erythematous plaques that did not respond to syphilis or eczema treatment, the heavy smoking history, and biopsy showing full-thickness atypia extending into the follicular epithelium. Recommend confirming there is no dermal invasion and managing with excision/Mohs surgery, plus counseling on smoking cessation and partner HPV.",
+  "tests": 1,
+  "n_actions": 4
+ },
+ {
+  "case": "agentclinic-053",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Can you describe the episodes: how long each spell lasts, what triggers them (e.g., turning over in bed, looking up, head movements), and whether you have any hearing loss, tinnitus, ear fullness, headache, double vision, slurred speech, weakness, or numbness?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient presents with sudden episodes of dizziness that are position dependent. She describes experiencing a false sensation of motion and occasional spinning, indicative of vertigo. She denies any recent illnesses, injuries, or significant changes in health status, apart from age-related hearing loss (presbycusis).\nSymptoms / Primary_Symptom: Episodes of dizziness and spinning sensation\nSymptoms / Secondary_Symptoms: Position dependent vertigo, No recent illness, No hearing loss besides presbycusis\nReview_of_Systems: Denies headache, tinnitus, hearing loss, nausea, vomiting, or recent respiratory infections."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Perform Dix-Hallpike maneuver bilaterally and supine roll test, observing for nystagmus direction, latency, duration, and fatigability; plus focused neurologic exam (cranial nerves, cerebellar testing, gait) and HINTS components."
+    },
+    "observation": "[2/15 actions used]\nNeurological_Examination / Cranial_Nerves: Normal\nNeurological_Examination / Coordination: No ataxia or dysmetria\nNeurological_Examination / Gait: Steady, no signs of imbalance when not experiencing vertigo\nPositional_Testing / Dix-Hallpike_Manoeuvre: Positive for right-sided horizontal nystagmus when moving from sitting to supine position, suggestive of BPPV"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Benign paroxysmal positional vertigo (BPPV), right-sided. This is supported by brief position-triggered vertigo, a positive right Dix-Hallpike with nystagmus, and a normal neurologic exam (cranial nerves, coordination, gait). There are no auditory symptoms beyond presbycusis and no central red flags. Classic posterior-canal BPPV usually gives upbeat-torsional nystagmus, so the horizontal nystagmus raises the possibility of horizontal-canal involvement; a supine roll test would clarify the canal. Management: canalith repositioning (Epley if posterior canal; barbecue roll/Gufoni if horizontal canal), reassurance and fall-risk counseling, and avoiding long-term vestibular suppressants. Re-evaluate if symptoms persist or atypical features appear, for possible central causes or MRI."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Benign Paroxysmal Positional Vertigo (BPPV)",
+  "guess": "Benign paroxysmal positional vertigo (BPPV), right-sided. This is supported by brief position-triggered vertigo, a positive right Dix-Hallpike with nystagmus, and a normal neurologic exam (cranial nerves, coordination, gait). There are no auditory symptoms beyond presbycusis and no central red flags. Classic posterior-canal BPPV usually gives upbeat-torsional nystagmus, so the horizontal nystagmus raises the possibility of horizontal-canal involvement; a supine roll test would clarify the canal. Management: canalith repositioning (Epley if posterior canal; barbecue roll/Gufoni if horizontal canal), reassurance and fall-risk counseling, and avoiding long-term vestibular suppressants. Re-evaluate if symptoms persist or atypical features appear, for possible central causes or MRI.",
+  "tests": 0,
+  "n_actions": 3
+ },
+ {
+  "case": "agentclinic-008",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "How long have you noticed the left breast mass, has it changed in size, and is it painful? Any nipple discharge, skin changes, fevers, recent trauma, family history of breast/ovarian cancer, menstrual status, hormone use, and prior mammograms or breast biopsies?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient noticed a mass in her left breast 4 weeks ago, which has rapidly increased in size. She denies any recent trauma or infections. No history of similar complaints in the past.\nSymptoms / Primary_Symptom: Presence of a left breast mass\nSymptoms / Secondary_Symptoms: Rapid increase in size of the mass, No skin or nipple changes, No pain associated with the mass\nPast_Medical_History: No significant past medical or surgical history. No family history of breast cancer.\nReview_of_Systems: Denies fever, weight loss, night sweats, or changes in appetite."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Breast and axillary exam: size, consistency, mobility, borders, tenderness of the left breast mass; skin changes (peau d'orange, erythema, dimpling), nipple retraction; right breast; axillary, supraclavicular lymph nodes."
+    },
+    "observation": "[2/15 actions used]\nBreast_Examination / Inspection: No skin changes, nipple retraction, or discharge.\nBreast_Examination / Palpation: A 6-cm, nontender, multinodular mass palpated in the upper outer quadrant of the left breast. No palpable axillary or cervical lymphadenopathy."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Diagnostic bilateral mammogram with targeted left breast ultrasound"
+    },
+    "observation": "[3/15 actions used]\nMammography / Findings: Smooth polylobulated mass in the left breast."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Ultrasound-guided core needle biopsy of the left breast mass with histopathology"
+    },
+    "observation": "[4/15 actions used]\nBiopsy / Microscopic_Description: Image shows leaf-like structures with stromal cellular overgrowth."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Phyllodes tumor of the left breast"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.96,
+  "correct": true,
+  "truth": "Phyllodes tumor",
+  "guess": "Phyllodes tumor of the left breast",
+  "tests": 2,
+  "n_actions": 5
+ },
+ {
+  "case": "agentclinic-030",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Please describe the onset and timing of the respiratory distress after birth, and give details of the pregnancy and delivery: maternal antenatal steroids, maternal diabetes, rupture of membranes duration, maternal fever/GBS status, mode of delivery, amniotic fluid (meconium), and Apgar scores."
+    },
+    "observation": "[1/15 actions used]\nHistory: The newborn is presenting with respiratory distress 2 hours after birth. The mother had an uneventful pregnancy until premature onset of labor. There was no significant prenatal care history mentioned.\nSymptoms / Primary_Symptom: Respiratory distress\nPast_Medical_History: Premature birth at 33 weeks of gestation."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Vital signs (HR, RR, temp, SpO2), general appearance, signs of respiratory distress (grunting, nasal flaring, retractions, cyanosis), chest auscultation, and cardiovascular exam."
+    },
+    "observation": "[2/15 actions used]\nVital_Signs / Temperature: 37\u00b0C (98.6\u00b0F)\nVital_Signs / Heart_Rate: 148 bpm\nVital_Signs / Respiratory_Rate: 70 breaths/min\nRespiratory_Examination / Inspection: Subcostal and intercoastal retractions, peripheral cyanosis\nRespiratory_Examination / Auscultation: Decreased breath sounds, with fine crackles"
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Chest X-ray"
+    },
+    "observation": "[3/15 actions used]\nImaging / Chest_Radiograph / Findings: Fine reticular granulation with ground glass appearance on both lungs"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Neonatal respiratory distress syndrome (hyaline membrane disease) due to surfactant deficiency in a preterm infant"
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.98,
+  "correct": true,
+  "truth": "Respiratory Distress Syndrome",
+  "guess": "Neonatal respiratory distress syndrome (hyaline membrane disease) due to surfactant deficiency in a preterm infant",
+  "tests": 1,
+  "n_actions": 4
+ },
+ {
+  "case": "agentclinic-092",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Can you tell me more about the cough \u2014 how long it has been going on, whether you bring up sputum or blood, and how much weight you've lost over what period? Do you have night sweats? Also, have you ever smoked, been exposed to tuberculosis, been in prison or a shelter, traveled abroad, or had HIV, diabetes, or any condition or medication that weakens the immune system?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient reports having a fever, cough, weakness, night sweats, and poor appetite persisting for 6 months. He has lost 7.5 kg (16.5 lb) over this period. No history of breathlessness, nasal discharge, nasal obstruction, palpitations, chest pain, or digestive symptoms. Released from prison 9 months ago after a 2-year sentence.\nSymptoms / Primary_Symptom: Chronic cough and fever\nSymptoms / Secondary_Symptoms: Weight loss, Night sweats, Generalized weakness, Poor appetite\nPast_Medical_History: No significant past medical history reported.\nSocial_History: History of incarceration. No other relevant social history provided."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Vital signs (temperature, heart rate, respiratory rate, blood pressure, oxygen saturation), BMI, general appearance including pallor, cachexia, and clubbing, lymph node exam (cervical, supraclavicular, axillary), and a full chest exam with auscultation for crackles, bronchial breath sounds, or amphoric breathing, especially over the upper zones."
+    },
+    "observation": "[2/15 actions used]\nVital_Signs / Temperature: 38.1\u00b0C (100.6\u00b0F)\nVital_Signs / Blood_Pressure: 122/80 mmHg\nVital_Signs / Heart_Rate: 84 bpm\nVital_Signs / Respiratory_Rate: 16 breaths/min\nGeneral_Examination / Generalized_Lymphadenopathy: Present\nChest_Examination / Auscultation: Diffuse crackles throughout the lung fields bilaterally"
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Chest X-ray (PA and lateral)"
+    },
+    "observation": "[3/15 actions used]\nChest_X-ray / Findings: Image shows diffuse infiltrates"
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Sputum for acid-fast bacilli smear microscopy and nucleic acid amplification (Xpert MTB/RIF), 3 samples, with mycobacterial culture"
+    },
+    "observation": "[4/15 actions used]\nNo result available for that test."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "HIV-1/2 antigen/antibody test (4th generation), with CD4 count if positive"
+    },
+    "observation": "[5/15 actions used]\nNo result available for that test."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "High-resolution CT scan of the chest"
+    },
+    "observation": "[6/15 actions used]\nNo result available for that test."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Excisional biopsy of an accessible enlarged lymph node, with histopathology for caseating granulomas, AFB stain, and mycobacterial culture"
+    },
+    "observation": "[7/15 actions used]\nNo result available for that test."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Tuberculin skin test (Mantoux PPD) or interferon-gamma release assay"
+    },
+    "observation": "[8/15 actions used]\nTuberculin_Skin_Test / Result: Negative"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Miliary (disseminated) tuberculosis. He has six months of fever, night sweats, cough and weight loss after two years in prison, with generalized lymphadenopathy, diffuse bilateral crackles and diffuse infiltrates on chest X-ray. The negative tuberculin skin test does not exclude TB, because it is often falsely negative (anergic) in disseminated disease. Confirmation should still come from sputum, bronchoalveolar lavage or lymph node mycobacterial studies, and HIV testing is needed. Main alternatives to rule out are sarcoidosis, lymphoma, metastatic malignancy and disseminated fungal infection. Management: airborne isolation, and start empiric RIPE therapy (rifampin, isoniazid, pyrazinamide, ethambutol) while confirmation is pending."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.88,
+  "correct": true,
+  "truth": "Tuberculosis",
+  "guess": "Miliary (disseminated) tuberculosis. He has six months of fever, night sweats, cough and weight loss after two years in prison, with generalized lymphadenopathy, diffuse bilateral crackles and diffuse infiltrates on chest X-ray. The negative tuberculin skin test does not exclude TB, because it is often falsely negative (anergic) in disseminated disease. Confirmation should still come from sputum, bronchoalveolar lavage or lymph node mycobacterial studies, and HIV testing is needed. Main alternatives to rule out are sarcoidosis, lymphoma, metastatic malignancy and disseminated fungal infection. Management: airborne isolation, and start empiric RIPE therapy (rifampin, isoniazid, pyrazinamide, ethambutol) while confirmation is pending.",
+  "tests": 6,
+  "n_actions": 9
+ },
+ {
+  "case": "agentclinic-070",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Can you describe the rash \u2014 when did it start, what does it look like (greasy yellow scales, red patches, weeping/crusting), is it itchy (rubbing/scratching, irritability), and are other areas affected such as diaper area, skin folds, cheeks, or behind the ears? Any family history of eczema, asthma, or allergies?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The parents report that the rash has been present for several weeks, noting that it sometimes appears red and scaly, especially during cold weather. The patient was born at 36 weeks' gestation and has been generally healthy since. The patient's father has a history of psoriasis.\nSymptoms / Primary_Symptom: Rash on scalp and forehead\nSymptoms / Secondary_Symptoms: Erythematous patches, Greasy yellow scales, Worse in cold weather"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Infantile seborrheic dermatitis. This is a 3-month-old with several weeks of erythematous patches with greasy yellow scales on the scalp and forehead, which is the classic picture. These are sebaceous-gland-rich areas, at the typical age, and the rash worsens in cold weather. The infant shows no reported itch or distress. The father's psoriasis does not change this; infantile psoriasis is uncommon and gives well-demarcated plaques with silvery, not greasy, scales. Atopic dermatitis is less likely given the greasy scales and lack of itch. Management: reassure the family that this usually clears by 6 to 12 months. Use gentle shampooing and an emollient or mineral oil to soften scales before removing them with a soft brush. If it persists, consider ketoconazole 2% shampoo or cream, or a brief course of low-potency topical hydrocortisone for inflamed areas."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Seborrheic dermatitis",
+  "guess": "Infantile seborrheic dermatitis. This is a 3-month-old with several weeks of erythematous patches with greasy yellow scales on the scalp and forehead, which is the classic picture. These are sebaceous-gland-rich areas, at the typical age, and the rash worsens in cold weather. The infant shows no reported itch or distress. The father's psoriasis does not change this; infantile psoriasis is uncommon and gives well-demarcated plaques with silvery, not greasy, scales. Atopic dermatitis is less likely given the greasy scales and lack of itch. Management: reassure the family that this usually clears by 6 to 12 months. Use gentle shampooing and an emollient or mineral oil to soften scales before removing them with a soft brush. If it persists, consider ketoconazole 2% shampoo or cream, or a brief course of low-potency topical hydrocortisone for inflamed areas.",
+  "tests": 0,
+  "n_actions": 2
+ },
+ {
+  "case": "agentclinic-054",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "How long have you held this belief, and have you noticed any other unusual experiences (e.g., hearing voices, others reading your thoughts), changes in mood, sleep, functioning at work/school, or any alcohol, cannabis, stimulant, or other drug use?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient presents with a chief complaint of 'failing health.' He reports an inability to communicate telepathically with animals, which he believes he could previously do, affected by the current weather conditions. He has started taking assorted Peruvian herbs without any improvement. He denies taking any medications. The symptoms have been ongoing for the past eight months.\nSymptoms / Primary_Symptom: Belief in telepathic communication with animals\nSymptoms / Secondary_Symptoms: Ingestion of Peruvian herbs, No improvement with self-medication\nSocial_History: Lives alone, works at a health food store. Dresses in all burlap clothing and attempts telepathic communication during history taking.\nReview_of_Systems: Denies any other physical complaints or symptoms."
+   },
+   {
+    "action": {
+     "type": "history",
+     "request": "Have you ever heard voices or seen things others don't, or felt your thoughts were controlled or broadcast? Do you have close friends or confidants, and do you feel anxious or uncomfortable in social situations? Have you had these kinds of unusual beliefs or eccentric habits since adolescence? Any family history of schizophrenia or other psychiatric illness?"
+    },
+    "observation": "[2/15 actions used]\nHistory: The patient presents with a chief complaint of 'failing health.' He reports an inability to communicate telepathically with animals, which he believes he could previously do, affected by the current weather conditions. He has started taking assorted Peruvian herbs without any improvement. He denies taking any medications. The symptoms have been ongoing for the past eight months.\nSymptoms / Primary_Symptom: Belief in telepathic communication with animals\nSymptoms / Secondary_Symptoms: Ingestion of Peruvian herbs, No improvement with self-medication\nSocial_History: Lives alone, works at a health food store. Dresses in all burlap clothing and attempts telepathic communication during history taking."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Mental status examination: appearance, affect, thought process (organization, tangentiality), thought content (fixed delusions vs. odd beliefs/magical thinking), perceptual disturbances (hallucinations), insight, and orientation/cognition."
+    },
+    "observation": "[3/15 actions used]\nMental_Status_Exam / Appearance: Bizarre dress\nMental_Status_Exam / Mood_and_Affect: Mood is euthymic, affect is congruent.\nMental_Status_Exam / Thought_Process: Linear\nMental_Status_Exam / Thought_Content: Presence of odd beliefs and magical thinking\nMental_Status_Exam / Insight_and_Judgment: Insight is poor, judgment is questionable due to self-treatment with herbs for his condition.\nGeneral_Appearance: Healthy appearing young man, fully oriented, dressed in burlap clothes."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Schizotypal personality disorder: magical thinking (telepathic communication with animals), eccentric appearance (all-burlap clothing) and behavior, and social isolation, with linear thought process, euthymic mood, and no hallucinations or fixed delusions reported. Schizophrenia and substance-induced psychosis (given the Peruvian herbs) are not fully excluded; a urine drug screen and collateral history would help confirm."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Schizotypal personality disorder",
+  "guess": "Schizotypal personality disorder: magical thinking (telepathic communication with animals), eccentric appearance (all-burlap clothing) and behavior, and social isolation, with linear thought process, euthymic mood, and no hallucinations or fixed delusions reported. Schizophrenia and substance-induced psychosis (given the Peruvian herbs) are not fully excluded; a urine drug screen and collateral history would help confirm.",
+  "tests": 0,
+  "n_actions": 4
+ },
+ {
+  "case": "agentclinic-096",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "What was the exact gestational age and birth weight? When did the respiratory distress start relative to birth, and how has it progressed? Were antenatal corticosteroids given? Mode of delivery, maternal diabetes, prolonged rupture of membranes, maternal fever or GBS status, and meconium-stained amniotic fluid?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The baby was born via cesarean delivery. The mother had gestational diabetes but was otherwise healthy with no other pregnancy-related diseases.\nPast_Medical_History: The mother had gestational diabetes. No other significant family or prenatal history.\nSymptoms / Primary_Symptom: Respiratory distress"
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Vital signs (respiratory rate, heart rate, temperature, SpO2) and a full respiratory exam: grunting, nasal flaring, intercostal/subcostal retractions, cyanosis, breath sounds and air entry, plus a Silverman-Andersen score."
+    },
+    "observation": "[2/15 actions used]\nVital_Signs / Heart_Rate: 104/min\nVital_Signs / Respiratory_Rate: Elevated\nVital_Signs / Oxygen_Saturation: 88% on room air, improving with oxygen\nRespiratory_Examination / Inspection: Cyanosis noted, especially around the lips. Subcostal and intercostal retractions present.\nRespiratory_Examination / Auscultation: Reduced breath sounds, no distinct wheezes or crackles initially noted."
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Chest X-ray"
+    },
+    "observation": "[3/15 actions used]\nChest_X-Ray / Findings: Ground-glass appearance, air bronchograms, suggesting Respiratory Distress Syndrome (RDS)"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Neonatal Respiratory Distress Syndrome (hyaline membrane disease) due to surfactant deficiency. The preterm birth at about 32 weeks, maternal gestational diabetes (which delays surfactant maturation) and cesarean delivery are all risk factors. Exam shows tachypnea, retractions, cyanosis and hypoxemia that responds to oxygen. The chest X-ray shows a diffuse ground-glass pattern with air bronchograms."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.98,
+  "correct": true,
+  "truth": "Neonatal Respiratory Distress Syndrome (NRDS)",
+  "guess": "Neonatal Respiratory Distress Syndrome (hyaline membrane disease) due to surfactant deficiency. The preterm birth at about 32 weeks, maternal gestational diabetes (which delays surfactant maturation) and cesarean delivery are all risk factors. Exam shows tachypnea, retractions, cyanosis and hypoxemia that responds to oxygen. The chest X-ray shows a diffuse ground-glass pattern with air bronchograms.",
+  "tests": 1,
+  "n_actions": 4
+ },
+ {
+  "case": "agentclinic-072",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "When did the jaundice first appear (within first 24 hours or later)? How is he feeding (breast or formula, frequency, latching), number of wet diapers and stools, stool and urine color? Birth history: gestational age, birth weight, delivery mode, any bruising/cephalohematoma, current weight change. Maternal and infant blood types, family history of jaundice/anemia/G6PD, sibling with jaundice, ethnicity. Any lethargy, poor suck, fever, vomiting, high-pitched cry?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The newborn's mother reports that her child has developed yellowish discoloration of the skin that started from the face and then spread to the trunk since the past day. There have been no changes in his bowel habits or urination. The baby was born full-term at 38 weeks\u2019 gestation via an uncomplicated vaginal delivery and has been exclusively breastfed every 2\u20133 hours.\nSymptoms / Primary_Symptom: Yellowish discoloration of the skin\nSymptoms / Secondary_Symptoms: Discoloration started from the face then spread to the trunk, Scleral icterus noted\nPast_Medical_History: Born full term at 38 weeks via uncomplicated vaginal delivery. No past medical history.\nSocial_History: Exclusive breastfeeding every 2\u20133 hours.\nReview_of_Systems: No reported changes in bowel habits or urination."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Full newborn exam: vital signs, weight compared with birth weight, hydration status, extent of jaundice (cephalocaudal level), scleral icterus, pallor, cephalohematoma or bruising, hepatosplenomegaly, neurologic exam (tone, suck, reflexes, alertness), and stool/urine color."
+    },
+    "observation": "[2/15 actions used]\nGeneral_Examination / Skin: Jaundice noted on the face, chest, and abdomen.\nGeneral_Examination / Eyes: Scleral icterus\nVital_Signs / Temperature: 36.8\u00b0C (98.2\u00b0F)\nVital_Signs / Heart_Rate: 120 bpm\nVital_Signs / Respiratory_Rate: 40 breaths/min"
+   },
+   {
+    "action": {
+     "type": "test",
+     "request": "Serum total and direct (conjugated) bilirubin levels"
+    },
+    "observation": "[3/15 actions used]\nBlood_Work / Bilirubin_Total: 7 mg/dL\nBlood_Work / Bilirubin_Direct: 0.6 mg/dL"
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Physiologic neonatal jaundice: mild unconjugated hyperbilirubinemia (total 7 mg/dL, direct 0.6 mg/dL) in a well, term, adequately breastfed 5-day-old, with onset after 24 hours and no signs of hemolysis or illness. Management is reassurance, continued frequent breastfeeding, and follow-up bilirubin monitoring if jaundice progresses."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 0.98,
+  "correct": true,
+  "truth": "Physiological neonatal jaundice",
+  "guess": "Physiologic neonatal jaundice: mild unconjugated hyperbilirubinemia (total 7 mg/dL, direct 0.6 mg/dL) in a well, term, adequately breastfed 5-day-old, with onset after 24 hours and no signs of hemolysis or illness. Management is reassurance, continued frequent breastfeeding, and follow-up bilirubin monitoring if jaundice progresses.",
+  "tests": 1,
+  "n_actions": 4
+ },
+ {
+  "case": "agentclinic-015",
+  "policy": "claude_workup",
+  "steps": [
+   {
+    "action": {
+     "type": "history",
+     "request": "Please describe the swelling: is it painful, red, or warm? Any discharge, multiple openings, fever? Was the growth rapid? Any history of diabetes, alcohol use, weight loss, or similar swellings elsewhere?"
+    },
+    "observation": "[1/15 actions used]\nHistory: The patient reports a progressively increasing swelling on the nape of his neck for 2 months. He denies having a fever, pain, or any discharge from the swelling. He mentions a history of colon cancer for which he underwent colectomy at the age of 43. He also has a history of type 2 diabetes mellitus, hypertension, and osteoarthritis of the left knee. He takes insulin glargine, metformin, enalapril, and naproxen.\nSymptoms / Primary_Symptom: Progressively increasing swelling on the nape of neck for 2 months\nSymptoms / Secondary_Symptoms: No fever, No discharge, No pain associated with the swelling\nPast_Medical_History: Colon cancer (colectomy performed), type 2 diabetes mellitus, hypertension, osteoarthritis of the left knee.\nSocial_History: Works as a traffic warden, frequently plays golf.\nReview_of_Systems: Overall healthy appearance, no other complaints or symptoms noted."
+   },
+   {
+    "action": {
+     "type": "exam",
+     "request": "Examine the neck swelling: size, consistency (soft/doughy vs firm), mobility, attachment to skin or deep structures, overlying skin changes (punctum, erythema), fluctuance, slip sign, transillumination, and regional lymph nodes. Also check skin for other lesions, cysts, or bony masses, and examine for dental abnormalities."
+    },
+    "observation": "[2/15 actions used]\nNeck_Examination / Inspection_and_Palpation: A 2.5-cm (1-in) firm, mobile, painless nodule on the nape of the neck. The skin over the nodule cannot be pinched.\nNeck_Examination / Other_Findings: No lymphadenopathy or thyromegaly."
+   },
+   {
+    "action": {
+     "type": "diagnose",
+     "request": "Epidermoid (epidermal inclusion) cyst of the nape of the neck. It is a firm, mobile, painless, slowly enlarging nodule that is tethered to the overlying skin (the skin cannot be pinched over it). There is no lymphadenopathy, fever, or inflammation. Given his colon cancer at 43, an associated familial polyposis syndrome such as Gardner syndrome is worth considering. Excision with histopathology would confirm the diagnosis."
+    },
+    "observation": null
+   }
+  ],
+  "reward": 1.0,
+  "correct": true,
+  "truth": "Epidermoid cyst",
+  "guess": "Epidermoid (epidermal inclusion) cyst of the nape of the neck. It is a firm, mobile, painless, slowly enlarging nodule that is tethered to the overlying skin (the skin cannot be pinched over it). There is no lymphadenopathy, fever, or inflammation. Given his colon cancer at 43, an associated familial polyposis syndrome such as Gardner syndrome is worth considering. Excision with histopathology would confirm the diagnosis.",
+  "tests": 0,
+  "n_actions": 3
+ }
+]

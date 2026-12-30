@@ -1,0 +1,5 @@
+.venv/
+data/raw/
+results/live/events.jsonl
+__pycache__/
+.DS_Store

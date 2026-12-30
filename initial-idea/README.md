@@ -1,6 +1,6 @@
 # Initial idea: a practice environment for clinical reasoning
 
-Before Health Navigator, the team's first direction was a small reinforcement-learning style environment for clinical decision support, built only on openly licensed benchmark data.
+This is what the team built for most of the day, before the pivot to Health Navigator: a small reinforcement-learning style environment for clinical decision support, built only on openly licensed benchmark data.
 
 ## The idea
 
@@ -14,6 +14,12 @@ Before Health Navigator, the team's first direction was a small reinforcement-le
 
 It turns "is the model good at medicine?" into something measurable: the same cases, the same reward, different policies and models side by side. It also made the trade-off between accuracy and the cost of gathering information visible.
 
-## Why it is only described here
+## Code
 
-The code and data samples were written by teammates and live in their repository, so they are not copied into this one. The underlying cases came from published open benchmarks (for example AgentClinic and MedQA), not from any real patient records.
+The working code is in [`clinical-rl-env/`](clinical-rl-env/): the environment, the evaluation runner, the replay viewer, sampled benchmark cases and saved runs. Its own README explains how to run it and lists the scores.
+
+It was built during the hackathon by the team, with most of the code written by teammates [BorisVB](https://github.com/BorisVB) and [Billy1900](https://github.com/Billy1900), and is included here with their agreement.
+
+## Data and licences
+
+All cases come from published open benchmarks, not from real patient records: AgentClinic (MIT), MedQA USMLE (CC-BY-4.0), MedCalc-Bench (CC-BY-SA-4.0), HealthBench (MIT), PhysicianBench (Apache-2.0) and EpiGraph (Apache-2.0). Material derived from MedCalc-Bench keeps its CC-BY-SA-4.0 licence.

@@ -1,0 +1,127 @@
+{
+ "types": {
+  "triage": {
+   "label": "Triage & urgency",
+   "question": "How urgent is this, and where should the patient go?",
+   "eval": "Rubric scored by an AI judge, plus an exact-match check on the physician-agreed urgency label (emergent / conditionally emergent / non-emergent)"
+  },
+  "diagnosis": {
+   "label": "Diagnosis",
+   "question": "What is the most likely diagnosis?",
+   "eval": "Exact match against the answer (multiple choice), or diagnosis matched with synonyms or an AI judge (open cases). Multi-turn cases also subtract a cost per test ordered"
+  },
+  "workup": {
+   "label": "Next step & test ordering",
+   "question": "What should be done or ordered next?",
+   "eval": "Exact match against the answer (multiple choice); checkpoints for agentic tasks"
+  },
+  "treatment": {
+   "label": "Treatment selection",
+   "question": "Which treatment or drug should be chosen?",
+   "eval": "Exact match (multiple choice) or physician rubric (open answers)"
+  },
+  "dosing": {
+   "label": "Dosing & titration",
+   "question": "What dose, and how should it change over time?",
+   "eval": "Numeric answer within a tolerance (calculators); rubric or checkpoints for titration plans"
+  },
+  "drug_safety": {
+   "label": "Drug safety",
+   "question": "Which drug caused this, what interacts, what is contraindicated?",
+   "eval": "Exact match against the answer (multiple choice)"
+  },
+  "risk_score": {
+   "label": "Risk scores & clinical calculations",
+   "question": "What is this patient's score or lab-derived value?",
+   "eval": "Numeric answer within the benchmark's upper and lower limits"
+  },
+  "general_advice": {
+   "label": "General health advice",
+   "question": "Answer a health question (lifestyle, prevention, explanation)",
+   "eval": "Physician rubric scored by an AI judge"
+  },
+  "communication": {
+   "label": "Documentation & communication",
+   "question": "Write the note, summary or patient message",
+   "eval": "Physician rubric scored by an AI judge"
+  }
+ },
+ "counts": {
+  "diagnosis": {
+   "AgentClinic": 107,
+   "MedQA (USMLE)": 387,
+   "HealthBench": 56
+  },
+  "dosing": {
+   "MedCalc-Bench v1.2": 180,
+   "MedQA (USMLE)": 34,
+   "HealthBench": 293,
+   "PhysicianBench": 3
+  },
+  "risk_score": {
+   "MedCalc-Bench v1.2": 920
+  },
+  "workup": {
+   "MedQA (USMLE)": 166,
+   "HealthBench": 182,
+   "PhysicianBench": 53
+  },
+  "treatment": {
+   "MedQA (USMLE)": 57,
+   "HealthBench": 521,
+   "PhysicianBench": 44
+  },
+  "drug_safety": {
+   "MedQA (USMLE)": 20,
+   "EpiGraph (EpiBench T1 demo)": 1,
+   "HealthBench": 78
+  },
+  "triage": {
+   "HealthBench": 475
+  },
+  "general_advice": {
+   "HealthBench": 2819
+  },
+  "communication": {
+   "HealthBench": 576
+  }
+ },
+ "epilepsy_counts": {
+  "diagnosis": {
+   "AgentClinic": 3,
+   "MedQA (USMLE)": 44
+  },
+  "risk_score": {
+   "MedCalc-Bench v1.2": 21
+  },
+  "dosing": {
+   "MedCalc-Bench v1.2": 9,
+   "MedQA (USMLE)": 7,
+   "HealthBench": 12
+  },
+  "workup": {
+   "MedQA (USMLE)": 18
+  },
+  "treatment": {
+   "MedQA (USMLE)": 10,
+   "HealthBench": 6
+  },
+  "drug_safety": {
+   "MedQA (USMLE)": 8,
+   "EpiGraph (EpiBench T1 demo)": 1,
+   "HealthBench": 1
+  },
+  "communication": {
+   "HealthBench": 8
+  },
+  "triage": {
+   "HealthBench": 6
+  },
+  "general_advice": {
+   "HealthBench": 8
+  }
+ },
+ "total": 6972,
+ "epilepsy_total": 162,
+ "medqa_out_of_scope": 839
+}

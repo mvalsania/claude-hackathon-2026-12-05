@@ -1,13 +1,15 @@
 # Claude hackathon, 5 December 2026
 
-What our team of three built in one day at a Claude hackathon on 5 December 2026.
+What our team of three built in one day at a **Claude hackathon** (building with Anthropic's Claude) on 5 December 2026. **The project was selected as a finalist.**
+
+Thirty minutes before the submission deadline, a teammate and I decided on a last-minute pivot: we set aside the idea we had built all day and submitted Health Navigator instead. Both are in this repository.
 
 ## What is here
 
 | Path | What it is |
 |---|---|
 | [`demo/index.html`](demo/index.html) | **Health Navigator**, the concept we presented: a clickable prototype of a health benefits assistant that an employer could offer to its employees. |
-| [`initial-idea/`](initial-idea/) | The first direction the team explored before settling on Health Navigator. |
+| [`initial-idea/`](initial-idea/) | The idea we built first and pivoted away from: a practice environment for clinical reasoning, with its code, data samples and results. |
 
 ## Health Navigator
 
