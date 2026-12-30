@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<!-- Hackathon prototype built at a Claude hackathon on 5 December 2026. Personal project. All people, companies, plans, prices and documents shown are fictional. Front end only: no backend, no real data. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Navigator: hackathon demo</title>
+<style>
+:root{
+  --bg:#FAF6EF; --ink:#15221D; --muted:#69746F; --line:#E8E1D5; --card:#FFFFFF;
+  --acc:#0E5F4C; --acc-t:#E2F1EB; --acc-d:#0A4638;
+  --coral:#E4533A; --coral-t:#FDEBE6;
+  --muse:#5B44F2; --muse-t:#EFECFF; --gold:#D8961A; --gold-t:#FBF1DA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;
+  background-image:radial-gradient(900px 500px at 18% 0%,#F1EADC 0%,transparent 60%),radial-gradient(700px 500px at 100% 100%,#F3ECE0 0%,transparent 60%)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.top{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px}
+.brand .lg{width:30px;height:30px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.brand .lg svg{width:20px;height:20px}
+.brand span{color:var(--muted);font-size:13px;margin-left:6px}
+.tabs{display:flex;gap:6px;background:#F0E9DC;padding:4px;border-radius:999px}
+.tabs button{padding:7px 16px 7px 8px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:8px;transition:.25s}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(40,30,10,.12)}
+.tabs button.on i{background:var(--acc);color:#fff}
+
+main{flex:1;min-height:0;display:grid;grid-template-columns:60fr 40fr}
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0}
+.fit{flex:1;position:relative;min-height:0}
+.scaler{position:absolute;left:50%;top:50%;width:752px;height:632px;margin:-316px 0 0 -376px;perspective:2600px}
+.ctrl{height:50px;flex:none;display:flex;align-items:center;justify-content:center;gap:16px;padding-bottom:8px}
+.ctrl .nb{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13px}
+.ctrl .nb.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ctrl .nb:hover{transform:translateY(-1px)}
+.dots{display:flex;align-items:center;gap:6px}
+.dots b{width:8px;height:8px;border-radius:50%;background:#D9D1C2;cursor:pointer;transition:.25s}
+.dots b.g{margin-left:8px}
+.dots b.on{background:var(--acc);width:22px;border-radius:5px}
+.slabel{font-size:13px;color:var(--muted);min-width:170px;text-align:right}
+.slabel b{color:var(--ink)}
+.hint{font-size:11.5px;color:#9A9488;min-width:170px}
+
+/* device */
+.device{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.device.closed{transform:translateX(188px)}
+.shadow{position:absolute;left:6%;right:6%;bottom:-26px;height:36px;border-radius:50%;background:rgba(50,35,10,.22);filter:blur(18px);transition:1.1s cubic-bezier(.7,0,.2,1)}
+.device.closed ~ .shadow{left:30%;right:30%;transform:translateX(0)}
+.half{position:absolute;top:0;width:376px;height:632px}
+.half.l{left:0;background:#1B1F23;border-radius:36px 4px 4px 36px;transform:translateZ(-3px);box-shadow:inset 0 0 0 1.5px #3A4148}
+.half.l::after{content:"";position:absolute;inset:14px 0 14px 14px;border-radius:22px 0 0 22px;background:#FBFAF7}
+.half.r{left:376px;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.device.closed .half.r{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#1B1F23;box-shadow:inset 0 0 0 1.5px #3A4148}
+.face.front{border-radius:4px 36px 36px 4px;transform:translateZ(1px)}
+.face.front::after{content:"";position:absolute;inset:14px 14px 14px 0;border-radius:0 22px 22px 0;background:#FBFAF7}
+.face.back{border-radius:36px 4px 4px 36px;transform:rotateY(180deg) translateZ(1px);cursor:pointer}
+.face.back::before{content:"";position:absolute;right:0;top:0;bottom:0;width:8px;background:linear-gradient(90deg,#0B0D0F,#454C54);border-radius:0 4px 4px 0}
+.cover{position:absolute;inset:11px 18px 11px 11px;border-radius:27px;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;
+  background:radial-gradient(420px 300px at 20% 10%,#2C9A7C 0%,transparent 70%),radial-gradient(380px 380px at 90% 90%,#0A3F33 0%,transparent 70%),linear-gradient(160deg,#127A61,#0A4638)}
+.cover .cam{width:76px;height:22px;border-radius:12px;background:#0B0D0F;margin-top:12px}
+.cover .time{font-size:76px;font-weight:300;letter-spacing:-2px;margin-top:44px;line-height:1}
+.cover .date{font-size:15px;opacity:.85;margin-top:8px}
+.cover .app{margin-top:74px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cover .ico{width:92px;height:92px;border-radius:24px;background:#fff;color:var(--acc);display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.cover .ico svg{width:58px;height:58px}
+.cover .app b{font-size:22px}
+.cover .app span{font-size:13px;opacity:.8}
+.cover .tap{margin-top:auto;margin-bottom:34px;padding:11px 22px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-weight:600;font-size:14px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+.screen{position:absolute;inset:14px;border-radius:22px;overflow:hidden;background:#FBFAF7;transform:translateZ(2px);opacity:0;pointer-events:none;transition:opacity .15s;font-size:13px;line-height:1.35}
+.device:not(.closed) .screen{opacity:1;pointer-events:auto;transition:opacity .35s .95s}
+.crease{position:absolute;left:50%;top:14px;bottom:14px;width:34px;margin-left:-17px;transform:translateZ(3px);pointer-events:none;opacity:0;transition:opacity .3s 1s;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.045) 42%,rgba(255,255,255,.5) 50%,rgba(0,0,0,.045) 58%,transparent)}
+.device:not(.closed) .crease{opacity:1}
+
+/* in-app */
+.sb{position:absolute;top:0;left:0;right:0;height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:11px;font-weight:700;z-index:5;color:var(--ink)}
+.sb .r{display:flex;gap:5px;align-items:center}
+.sb .sig{width:15px;height:9px;background:linear-gradient(90deg,currentColor 20%,transparent 20% 27%,currentColor 27% 47%,transparent 47% 54%,currentColor 54% 74%,transparent 74% 81%,currentColor 81%);clip-path:polygon(0 60%,20% 60%,20% 40%,47% 40%,47% 20%,74% 20%,74% 0,100% 0,100% 100%,0 100%)}
+.sb .bat{width:20px;height:9px;border:1.5px solid currentColor;border-radius:3px;position:relative}
+.sb .bat::after{content:"";position:absolute;inset:1px 5px 1px 1px;background:currentColor;border-radius:1px}
+.screen.muse .sb{color:#fff}
+.scr{position:absolute;inset:0;padding-top:22px;display:none;flex-direction:column}
+.scr.on{display:flex}
+.ah{height:46px;flex:none;display:flex;align-items:center;gap:9px;padding:0 20px;border-bottom:1px solid var(--line)}
+.ah .lg{width:24px;height:24px;border-radius:7px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.ah .lg svg{width:16px;height:16px}
+.ah b{font-size:14px}
+.ah .crumb{color:var(--muted);font-size:12.5px}
+.ah .me{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.ah .av{width:24px;height:24px;border-radius:50%;background:var(--gold-t);color:#8A5E0B;display:grid;place-items:center;font-weight:700;font-size:10.5px}
+.panes{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
+.pane{padding:16px 22px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+.pane.tint{background:#F5F1E8}
+h3{font-size:17px;letter-spacing:-.2px}
+h3 small{font-size:12px;color:var(--muted);font-weight:500;margin-left:6px}
+.sub{color:var(--muted);font-size:12.5px;margin-top:-6px}
+label,.lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:600}
+.chip.s{animation:sel .35s both;animation-delay:calc(var(--d)*1s)}
+@keyframes sel{0%{background:#fff;color:var(--ink);border-color:var(--line);transform:scale(1)}60%{transform:scale(1.08)}100%{background:var(--acc);color:#fff;border-color:var(--acc);transform:scale(1)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;gap:8px;padding:0 10px;font-weight:600}
+.field .ok{margin-left:auto;color:var(--acc);font-size:15px}
+.field .dc{width:22px;height:22px;border-radius:50%;background:var(--acc-t);color:var(--acc);display:grid;place-items:center;font-size:10px;font-weight:800}
+.field span{color:var(--muted);font-weight:500}
+.stp{justify-content:space-between}
+.stp i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#F0EADF;display:grid;place-items:center;color:var(--muted)}
+.btn{margin-top:auto;height:42px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px rgba(14,95,76,.28);transition:.2s;flex:none}
+.btn:hover{background:var(--acc-d);transform:translateY(-1px)}
+.btn.ghost{margin-top:0;background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;height:38px;font-size:13px}
+.a{animation:up .45s both;animation-delay:calc(var(--d)*1s)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.plan{display:flex;align-items:center;gap:10px}
+.plan .ty{width:38px;height:38px;border-radius:10px;background:#F0EADF;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--muted);flex:none}
+.plan .nm{flex:1;min-width:0}
+.plan .nm b{display:block;font-size:13.5px}
+.plan .nm span{color:var(--muted);font-size:11.5px}
+.plan .pr{text-align:right;font-weight:800;font-size:16px}
+.plan .pr small{display:block;font-weight:500;font-size:10.5px;color:var(--muted)}
+.tag{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F0EADF;color:var(--muted)}
+.tag.g{background:var(--acc-t);color:var(--acc)}
+.tag.c{background:var(--coral-t);color:var(--coral)}
+.tag.y{background:var(--gold-t);color:#8A5E0B}
+
+/* step 2 */
+.best{background:linear-gradient(160deg,#127A61,#0A4638);color:#fff;border:0;padding:16px}
+.best .big{font-size:50px;font-weight:800;letter-spacing:-2px;line-height:1.05;animation:pop .6s .5s both}
+.best .cap{opacity:.8;font-size:12px}
+.eq{display:grid;grid-template-columns:1fr auto;row-gap:5px;font-size:13px}
+.eq span:nth-child(even){font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.eq .tot{border-top:1px solid var(--line);padding-top:6px;font-weight:800}
+.cmp .h{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:13.5px}
+.cmp .h span{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.bar{height:14px;border-radius:7px;background:#EFE9DD;margin:6px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px;background:#B9B1A2;transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*1s)}
+.bar i.g{background:var(--acc)}
+@keyframes grow{from{transform:scaleX(0)}}
+.cmp .s{font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+/* step 3 */
+.hero{font-size:60px;font-weight:800;letter-spacing:-2.5px;line-height:1;color:var(--acc)}
+.seg{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px}
+.seg i{display:block;height:100%;transform-origin:left;animation:grow .7s both;animation-delay:calc(var(--d)*1s)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--muted)}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.alert{background:var(--gold-t);border:1px solid #EBD6A4;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.alert b{display:block}
+.alert .n{font-size:22px;font-weight:800;color:#8A5E0B;text-align:center;line-height:1}
+.alert .n small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.4px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 11px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.row .d{width:10px;height:34px;border-radius:5px;flex:none}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:13px}
+.row .t span{font-size:11.5px;color:var(--muted)}
+.row .v{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+
+/* step 4 */
+.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ag{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:12px 6px;text-align:center;font-weight:700;font-size:12.5px;position:relative}
+.ag .lo{width:40px;height:40px;border-radius:12px;margin:0 auto 7px;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:800}
+.ag.pick{animation:pick .4s .7s both}
+@keyframes pick{to{border-color:var(--muse);background:var(--muse-t);box-shadow:0 6px 16px rgba(91,68,242,.18)}}
+.link{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.link .nd{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.link .wire{flex:1;height:4px;border-radius:2px;background:#EFE9DD;overflow:hidden}
+.link .wire i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--muse));transform-origin:left;animation:grow 1s 1.2s both}
+.tgrow{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.tgrow .t{flex:1}
+.tgrow .t b{display:block}
+.tgrow .t span{font-size:11.5px;color:var(--muted)}
+.tg{width:36px;height:21px;border-radius:11px;background:#D9D2C4;position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:2.5px;left:2.5px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.tg.on{animation:tgb .3s both;animation-delay:calc(var(--d)*1s)}
+.tg.on::after{animation:tgk .3s both;animation-delay:calc(var(--d)*1s)}
+@keyframes tgb{to{background:var(--acc)}}
+@keyframes tgk{to{transform:translateX(15px)}}
+.never{background:var(--coral-t);border-color:#F6CFC6}
+.never svg{font-size:16px;color:var(--coral)}
+
+/* muse */
+.scr.mu{background:#F6F4FF}
+.mh{margin-top:-22px;padding:22px 20px 0;height:72px;flex:none;background:linear-gradient(120deg,#5B44F2,#8A5CF6);color:#fff;display:flex;align-items:center;gap:10px}
+.mh .lo{width:28px;height:28px;border-radius:9px;background:#fff;color:var(--muse);display:grid;place-items:center;font-weight:800}
+.mh b{font-size:15px}
+.mh span{opacity:.8;font-size:12px}
+.mh .bk{margin-left:auto;font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;color:#fff}
+.mgrid{flex:1;min-height:0;display:grid;grid-template-columns:250px 1fr}
+.mside{padding:14px 16px;border-right:1px solid #E3DEFA;display:flex;flex-direction:column;gap:8px;background:#EFECFF}
+.src{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:11px;background:#fff;font-weight:600;font-size:12.5px}
+.src .nd{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;flex:none}
+.src small{display:block;color:var(--muted);font-weight:500;font-size:10.5px}
+.src.new{box-shadow:0 0 0 2px var(--muse)}
+.src .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#22B07D}
+.chat{padding:14px 18px 10px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.msg{max-width:86%;padding:9px 12px;border-radius:16px;font-size:13px;animation:up .4s both;animation-delay:calc(var(--d)*1s)}
+.msg.u{align-self:flex-end;background:var(--muse);color:#fff;border-bottom-right-radius:5px}
+.msg.m{align-self:flex-start;background:#fff;border:1px solid #E3DEFA;border-bottom-left-radius:5px}
+.offer{margin-top:8px;border-radius:12px;background:var(--acc-t);padding:9px 11px;display:flex;align-items:center;gap:10px}
+.offer .p{margin-left:auto;text-align:right;font-weight:800;font-size:17px;color:var(--acc)}
+.offer .p s{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.srcchip{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:10.5px;font-weight:700;color:var(--acc);background:#fff;border:1px solid #CFE6DD;padding:2px 8px;border-radius:999px}
+.comp{margin-top:auto;height:38px;border-radius:19px;background:#fff;border:1px solid #E3DEFA;display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:12.5px;gap:8px;flex:none}
+.typing{display:flex;gap:4px;align-items:center;opacity:0;animation:typ 6.2s linear both}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muse);animation:bob .9s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,100%{transform:none;opacity:.4}50%{transform:translateY(-3px);opacity:1}}
+@keyframes typ{0%,14%{opacity:0}16%,36%{opacity:1}38%,72%{opacity:0}74%,88%{opacity:1}90%,100%{opacity:0}}
+
+/* appeals */
+.den{border-color:#F3C4BA;padding:14px}
+.den .top2{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.den .amt{font-size:38px;font-weight:800;letter-spacing:-1.5px;line-height:1.1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;margin-top:6px}
+.kv span:nth-child(odd){color:var(--muted)}
+.kv span:nth-child(even){font-weight:600;text-align:right}
+.code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12px;background:#2A1F1C;color:#FFD9D0;border-radius:10px;padding:10px 12px;line-height:1.5}
+.plain{background:var(--acc-t);border:1px solid #C8E3D9;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.4}
+.plain small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:4px}
+.flow{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;text-align:center}
+.flow div{flex:1;padding:8px 4px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.flow div small{display:block;font-weight:500;color:var(--muted);font-size:10.5px}
+.flow .miss{border:1.5px dashed var(--coral);background:var(--coral-t);color:var(--coral)}
+.flow em{font-style:normal;color:#B9B1A2}
+.win .bar i{background:var(--gold)}
+.ck{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ck li{display:flex;gap:10px;align-items:flex-start;animation:lion .3s both;animation-delay:calc(var(--d)*1s)}
+@keyframes lion{from{opacity:.35}to{opacity:1}}
+.ck .bx{width:22px;height:22px;border-radius:50%;border:2px solid #CFC8BA;display:grid;place-items:center;color:#fff;font-size:13px;flex:none;animation:bxon .3s both;animation-delay:calc(var(--d)*1s + .25s)}
+@keyframes bxon{from{background:transparent;border-color:#CFC8BA;transform:scale(.8)}to{background:var(--acc);border-color:var(--acc);transform:none}}
+.ck b{display:block;font-size:13px}
+.ck span{font-size:11.5px;color:var(--muted)}
+.mail{font-size:12px;padding:0;overflow:hidden}
+.mail .hd{padding:9px 12px;border-bottom:1px solid var(--line);background:#FAF8F3;line-height:1.5}
+.mail .hd span{color:var(--muted)}
+.mail .bd{padding:10px 12px;line-height:1.45}
+.att{display:flex;gap:6px;flex-wrap:wrap}
+.att span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:11.5px}
+.att span i{font-style:normal;font-size:9px;font-weight:800;color:#fff;background:var(--coral);padding:2px 4px;border-radius:3px}
+.filed{background:var(--acc-t);border-color:#C8E3D9;display:flex;align-items:center;gap:10px;font-weight:700}
+.filed svg{font-size:18px;color:var(--acc)}
+.filed small{display:block;font-weight:500;color:var(--muted)}
+.okc{width:74px;height:74px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:40px;animation:pop .6s .2s both;box-shadow:0 10px 26px rgba(14,95,76,.35)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center}
+.tile b{display:block;font-size:24px;letter-spacing:-.8px;color:var(--acc)}
+.tile span{font-size:11px;color:var(--muted);line-height:1.25;display:block}
+.tl{display:flex;justify-content:space-between;position:relative;font-size:11.5px;text-align:center;margin-top:2px}
+.tl::before{content:"";position:absolute;left:8%;right:8%;top:6px;height:2px;background:var(--line)}
+.tl div{position:relative;flex:1}
+.tl div::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--acc);margin:0 auto 5px;border:3px solid #FBFAF7}
+.tl div.x::before{background:var(--coral)}
+.tl small{display:block;color:var(--muted)}
+.letter{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px;font-size:11.5px;line-height:1.55;flex:1;box-shadow:0 8px 22px rgba(60,40,10,.08);font-family:Georgia,"Times New Roman",serif;position:relative;overflow:hidden}
+.letter .lh{display:flex;justify-content:space-between;align-items:center;font-family:-apple-system,"Segoe UI",sans-serif;border-bottom:2px solid #1F3F7A;padding-bottom:8px;margin-bottom:10px}
+.letter .lh b{color:#1F3F7A;font-size:14px}
+.letter .lh span{color:var(--muted);font-size:10.5px}
+.letter p{margin-bottom:8px}
+.stamp{position:absolute;right:16px;bottom:18px;transform:rotate(-10deg);border:3px solid var(--acc);color:var(--acc);font-family:-apple-system,"Segoe UI",sans-serif;font-weight:800;letter-spacing:2px;padding:4px 12px;border-radius:8px;font-size:15px;animation:pop .5s 1.2s both}
+
+/* right panel */
+.panel{border-left:1px solid var(--line);background:rgba(255,255,255,.55);padding:clamp(14px,2.6vh,30px) clamp(18px,2.2vw,38px);display:flex;flex-direction:column;gap:clamp(8px,1.5vh,16px);min-height:0;overflow:hidden}
+.eyebrow{font-size:clamp(10.5px,1.5vh,13px);font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--coral);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--coral)}
+.panel h2{font-size:clamp(20px,3.5vh,34px);letter-spacing:-.6px;line-height:1.12}
+.pains{list-style:none;display:flex;flex-direction:column;gap:clamp(5px,1vh,10px)}
+.pains li{animation:pin .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*1s)}
+@keyframes pin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.pc{display:flex;gap:12px;align-items:center;padding:clamp(6px,1.15vh,12px) 14px;border-radius:14px;border:1px solid transparent;transition:.35s;opacity:.5}
+.pc .n{width:clamp(24px,3.6vh,32px);height:clamp(24px,3.6vh,32px);border-radius:50%;border:1.5px solid #D9D1C2;color:var(--muted);display:grid;place-items:center;font-weight:800;font-size:clamp(11px,1.7vh,14px);flex:none;transition:.35s}
+.pc b{display:block;font-size:clamp(13px,2vh,17.5px);letter-spacing:-.1px}
+.pc span{display:block;font-size:clamp(11px,1.6vh,14px);color:var(--muted);line-height:1.3}
+.pc.hot{opacity:1;background:#fff;border-color:#F3D3CB;box-shadow:0 6px 18px rgba(228,83,58,.10)}
+.pc.hot .n{background:var(--coral);border-color:var(--coral);color:#fff}
+.stat{margin-top:auto;display:flex;align-items:center;gap:16px;padding:clamp(10px,1.8vh,18px) 18px;border-radius:18px;background:var(--coral-t);border:1px solid #F6CFC6;animation:up .6s .7s both}
+.stat .num{font-size:clamp(30px,6.4vh,62px);font-weight:800;letter-spacing:-2px;color:var(--coral);line-height:1;white-space:nowrap}
+.stat .num.w{font-size:clamp(22px,4vh,38px);letter-spacing:-1px;white-space:normal;max-width:130px}
+.stat p{font-size:clamp(12px,1.75vh,15px);line-height:1.3;font-weight:600}
+.stat p small{display:block;font-weight:500;color:var(--muted);font-size:clamp(10px,1.35vh,12px);margin-top:3px}
+.stat.intro{background:var(--acc-t);border-color:#C8E3D9}
+.stat.intro .num{color:var(--acc)}
+
+/* ===== r2 ===== */
+/* closed foldable: three-quarter view, two stacked slabs, metal hinge spine */
+.device.closed{transform:translateX(172px) rotateY(-26deg) rotateX(5deg)}
+.half.l{transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.device.closed .half.l{transform:translateZ(-17px)}
+.spine{position:absolute;left:376px;top:3px;width:17px;height:626px;transform-origin:left center;transform:rotateY(90deg);border-radius:4px;
+  background:linear-gradient(90deg,#3a3f44,#aab0b6 26%,#6a7076 52%,#2a2e32);opacity:0;transition:opacity .2s}
+.device.closed .spine{opacity:1;transition:opacity .3s .85s}
+.face.back{border-radius:42px 12px 12px 42px;background:linear-gradient(145deg,#a0a6ac,#4a5056 35%,#858c92 70%,#3c4146);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.face.back::before{left:-3px;right:auto;top:150px;bottom:auto;width:3px;height:34px;background:#737a80;border-radius:2px 0 0 2px;box-shadow:0 52px 0 #737a80,0 98px 0 #737a80}
+.cover{inset:5px 7px 5px 5px;border-radius:38px 20px 20px 38px;border:6px solid #050607}
+.cover .cam{width:86px;height:25px;border-radius:13px;margin-top:10px}
+.cover .date{margin-top:30px;font-size:17px;font-weight:600;opacity:.92}
+.cover .time{margin-top:0;font-size:98px;font-weight:700;letter-spacing:-3px}
+.cover .ntf{margin-top:auto;width:calc(100% - 26px);background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:12px;display:flex;gap:11px;align-items:center;text-align:left}
+.cover .ntf .ico{width:40px;height:40px;border-radius:10px;background:#fff;color:var(--acc);display:grid;place-items:center;flex:none;box-shadow:none}
+.cover .ntf .ico svg{width:26px;height:26px}
+.cover .ntf b{display:flex;justify-content:space-between;font-size:13.5px}
+.cover .ntf small{font-weight:500;opacity:.75;font-size:11.5px}
+.cover .ntf span{display:block;font-size:12.5px;line-height:1.3;opacity:.94}
+.cover .tap{margin:14px 0 0;padding:8px 18px;font-size:13px}
+.cover .lsb{display:flex;justify-content:space-between;width:calc(100% - 52px);margin-top:14px}
+.cover .lsb i{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18)}
+.cover .hbar{width:124px;height:5px;border-radius:3px;background:rgba(255,255,255,.88);margin:10px 0 8px;flex:none}
+
+.why .lbl{margin-bottom:5px}
+.why ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.why li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.3;font-weight:500}
+.why li svg{color:var(--acc);font-size:14px;margin-top:1px}
+/* intake: live, clickable */
+.chip{cursor:pointer;transition:.18s;user-select:none}
+.chip:hover{border-color:var(--acc)}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.stp i{cursor:pointer;user-select:none}
+.stp i:hover{background:var(--acc-t);color:var(--acc)}
+#zip{border:0;outline:0;background:none;font:inherit;font-weight:600;color:var(--ink);width:54px;min-width:0}
+#city{white-space:nowrap;font-size:11.5px}
+#zip::placeholder{color:#B5AFA3;font-weight:500}
+.field:focus-within{border-color:var(--acc)}
+#doc{cursor:pointer}
+#doc .dc::before{content:"+"}
+#doc .dn,#doc .ok{display:none}
+#doc .dn{font-weight:600}
+#doc.set{border-color:var(--acc)}
+#doc.set .dc::before{content:"DP"}
+#doc.set .ph{display:none}
+#doc.set .dn{display:inline}
+#doc.set .ok{display:block}
+
+/* home screen */
+.scr.home{background:
+  radial-gradient(60% 55% at 10% 6%,#5aa9ff 0%,transparent 60%),
+  radial-gradient(55% 60% at 96% 18%,#b06cf5 0%,transparent 62%),
+  radial-gradient(70% 60% at 82% 106%,#ff8a4c 0%,transparent 60%),
+  radial-gradient(60% 60% at 0% 102%,#ff5d8f 0%,transparent 60%),
+  linear-gradient(160deg,#16255c,#2b1a55)}
+.scr.home.on{animation:homein .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes homein{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
+.hgrid{flex:none;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:98px;row-gap:8px;padding:18px 34px 0}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;font-size:11px;font-weight:500;letter-spacing:.1px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.app span{white-space:nowrap}
+.app .ic{width:60px;height:60px;border-radius:14px;overflow:hidden;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.2);text-shadow:none;transition:.12s}
+.app .ic svg{width:36px;height:36px;display:block}
+.app .ic svg.f{width:60px;height:60px}
+.app.go{cursor:pointer}
+.app.go:active .ic{transform:scale(.9);filter:brightness(.8)}
+.wd{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;font-size:11px;font-weight:500;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.wd .bx{width:171px;height:165px;border-radius:22px;padding:13px 14px;text-align:left;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden}
+.wd.wx .bx{background:linear-gradient(180deg,#2a78e0,#79b8f6);color:#fff}
+.wd.wx b{font-size:13px;font-weight:600}
+.wd.wx .t{font-size:46px;font-weight:300;line-height:1.05;letter-spacing:-1px}
+.wd.wx .c{margin-top:auto;font-size:11.5px;font-weight:600;line-height:1.4}
+.wd.cal .bx{background:#fff;color:#111}
+.wd.cal .d{font-size:11px;font-weight:700;color:#f0453a;letter-spacing:.3px}
+.wd.cal .n{font-size:38px;font-weight:400;line-height:1.05;letter-spacing:-1px}
+.wd.cal .ev{margin-top:auto;border-left:3px solid #2f8df7;padding-left:7px;font-size:11.5px;font-weight:600;line-height:1.3}
+.wd.cal .ev small{display:block;font-weight:500;color:#8a8a8e;font-size:10.5px}
+.wd.cal.wide{grid-column:span 4}
+.wd.cal.wide .bx{width:393px;flex-direction:row;gap:14px}
+.cal .lft{width:92px;flex:none;display:flex;flex-direction:column}
+.cal .lft small{margin-top:auto;color:#8a8a8e;font-size:11px;font-weight:600}
+.cal .day{flex:1;display:grid;grid-template-columns:32px 1fr;gap:7px;min-width:0}
+.cal .hrs{display:flex;flex-direction:column;justify-content:space-between;font-size:9.5px;color:#8a8a8e;font-weight:600;text-align:right;white-space:nowrap}
+.cal .blk{border-radius:8px;background:#dce9ff;border-left:4px solid #2f8df7;padding:9px 11px;color:#12408c;font-size:15px;font-weight:700;line-height:1.25}
+.cal .blk small{display:block;font-weight:600;font-size:11.5px;color:#3b6fc4;margin-top:3px}
+.srch{margin:auto auto 9px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;gap:5px;flex:none}
+.srch svg{width:10px;height:10px}
+.dock{margin:0 auto 12px;padding:12px 14px;border-radius:28px;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.2);display:flex;gap:18px;flex:none}
+.dock .app span{display:none}
+/* app-open zoom from the Muse icon */
+.screen.muse{background:#1c1f52}
+.scr.mu.on{animation:appopen .4s cubic-bezier(.2,.85,.25,1);transform-origin:88% 63%}
+@keyframes appopen{from{opacity:0;transform:scale(.12);border-radius:80px}to{opacity:1;transform:none;border-radius:0}}
+/* thinner bezel, metal rim, softer crease */
+.screen{inset:9px;border-radius:27px}
+.half.l,.face.front{background:#08090a;box-shadow:inset 0 0 0 2px #969da3,inset 0 0 0 3.5px #25282c}
+.half.l::after{inset:9px 0 9px 9px;border-radius:27px 0 0 27px}
+.face.front::after{inset:9px 9px 9px 0;border-radius:0 27px 27px 0}
+.crease{top:9px;bottom:9px;width:28px;margin-left:-14px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.05) 38%,rgba(255,255,255,.13) 50%,rgba(0,0,0,.05) 62%,transparent)}
+.sb{font-size:12px}
+.sb .wf{width:14px;height:10px}
+
+/* Muse: single clean chat column */
+.mgrid{display:flex;justify-content:center}
+.chat{width:580px;flex:none}
+
+/* appeals: review, confirm, wait */
+.ck li.pend .bx{animation:none;border:2px dashed var(--gold)}
+.cf{display:flex;gap:9px;align-items:center;font-weight:600;font-size:12.5px;line-height:1.3;cursor:pointer;user-select:none}
+.cf i{width:20px;height:20px;border-radius:6px;border:2px solid #CFC8BA;display:grid;place-items:center;color:transparent;font-size:12px;flex:none;transition:.18s}
+.cf.on i{background:var(--acc);border-color:var(--acc);color:#fff}
+.st{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.st.c{align-items:center;text-align:center}
+#outcome .done{display:none}
+#outcome.approved .wait{display:none}
+#outcome.approved .done{display:flex}
+.spin{width:74px;height:74px;border-radius:50%;border:6px solid #E9E2D4;border-top-color:var(--gold);animation:rot 1s linear infinite;flex:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+.ctrl{gap:12px}
+.ctrl .nb,.slabel,.hint{white-space:nowrap}
+.slabel,.hint{min-width:0}
+/* attachment preview */
+.att span[data-doc]{cursor:pointer;transition:.15s}
+.att span[data-doc]:hover{border-color:var(--acc);transform:translateY(-1px);box-shadow:0 4px 10px rgba(40,30,10,.1)}
+.pv{position:absolute;inset:0;z-index:20;background:rgba(20,24,22,.5);display:none;align-items:center;justify-content:center}
+.pv.on{display:flex;animation:pvin .2s both}
+@keyframes pvin{from{opacity:0}to{opacity:1}}
+.sheet{width:480px;height:550px;max-height:calc(100% - 36px);background:#EFEBE2;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden;animation:shin .28s cubic-bezier(.2,.85,.25,1) both}
+@keyframes shin{from{transform:translateY(26px) scale(.95)}to{transform:none}}
+.ph2{height:46px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px 0 14px;background:#fff;border-bottom:1px solid var(--line);font-size:13px}
+.ph2 i{font-style:normal;font-size:9px;font-weight:800;color:#fff;background:var(--coral);padding:2px 5px;border-radius:3px}
+.ph2 b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph2 button{height:30px;padding:0 14px;border-radius:999px;background:#F0EADF;font-weight:700;font-size:12px}
+.ph2 button:hover{background:#E6DFD1}
+.pg{flex:1;overflow:auto;padding:14px}
+.paper{background:#fff;border-radius:4px;box-shadow:0 2px 10px rgba(60,40,10,.14);padding:22px 24px;font-size:11.5px;line-height:1.55;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:#222}
+.paper h4{font-family:-apple-system,"Segoe UI",sans-serif;font-size:14.5px;margin-bottom:2px;color:#1F3F7A}
+.paper .mt{font-family:-apple-system,"Segoe UI",sans-serif;color:var(--muted);font-size:10.5px;border-bottom:2px solid #1F3F7A;padding-bottom:8px;margin-bottom:12px}
+.paper p{margin-bottom:9px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-family:-apple-system,"Segoe UI",sans-serif}
+.fg div{border:1px solid #D9D4C8;border-radius:5px;padding:5px 8px;font-weight:600;font-size:11.5px;min-height:40px}
+.fg div small{display:block;font-weight:700;color:var(--muted);font-size:9px;letter-spacing:.4px;text-transform:uppercase}
+.fg .w{grid-column:1/-1}
+.fg .todo{border:1.5px dashed var(--gold);background:var(--gold-t);color:#8A5E0B}
+.sgn{font-family:"Segoe Script","Brush Script MT","Snell Roundhand",cursive;font-size:21px;color:#1b2a6b;line-height:1.25;font-weight:400}
+.pnote{font-family:-apple-system,"Segoe UI",sans-serif;font-size:10.5px;color:var(--muted);margin-top:12px}
+
+/* right panel: every pain point shown at full strength */
+.pc{opacity:1;background:#fff;border-color:#F3D3CB;box-shadow:0 6px 18px rgba(228,83,58,.08)}
+.pc .n{background:var(--coral);border-color:var(--coral);color:#fff}
+.priv{margin-top:auto;display:none;align-items:center;gap:14px;padding:clamp(10px,1.8vh,18px) 18px;border-radius:18px;background:var(--acc-t);border:1px solid #C8E3D9}
+.priv svg{font-size:clamp(26px,4.4vh,38px);color:var(--acc)}
+.priv p{font-size:clamp(12.5px,1.85vh,16px);line-height:1.3;font-weight:700}
+.priv p small{display:block;font-weight:500;color:var(--muted);font-size:clamp(11px,1.5vh,13.5px);margin-top:3px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.2 7.8l-2.6 5.8-5.8 2.6 2.6-5.8z" fill="currentColor"/></symbol>
+  <symbol id="ck" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></symbol>
+  <symbol id="lock" viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 016 0V9"/></symbol>
+  <symbol id="copy" viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2"/></symbol>
+  <symbol id="arr" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand"><div class="lg"><svg><use href="#lg"/></svg></div><b>Health Navigator</b><span>A health benefits assistant concept, offered by employers</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-go="1"><i>1</i>Plan selection</button>
+    <button data-go="3"><i>2</i>Benefits maxing</button>
+    <button data-go="7"><i>3</i>Appeals</button>
+  </nav>
+</header>
+
+<main>
+<section class="stage">
+  <div class="fit" id="fit">
+    <div class="scaler" id="scaler">
+      <div class="device closed" id="device">
+        <div class="half l"></div>
+        <div class="half r">
+          <div class="face front"></div>
+          <div class="face back" id="cover">
+            <div class="cover">
+              <div class="cam"></div>
+              <div class="date">Saturday, December 5</div>
+              <div class="time">9:41</div>
+              <div class="ntf"><div class="ico"><svg><use href="#lg"/></svg></div><div><b>Health Navigator <small>now</small></b><span>Open enrollment closes in 6 days. Your 3 plans are ready to compare.</span></div></div>
+              <div class="tap">Tap to unfold</div>
+              <div class="lsb"><i></i><i></i></div>
+              <div class="hbar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="spine"></div>
+
+        <div class="screen" id="screen">
+          <div class="sb"><span>9:41</span><span class="r"><i class="sig"></i><svg class="wf" viewBox="0 0 16 12"><path d="M1.5 4.5a9.5 9.5 0 0113 0M3.9 7.1a6 6 0 018.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="9.9" r="1.4" fill="currentColor"/></svg><i class="bat"></i></span></div>
+
+          <!-- 1 intake -->
+          <section class="scr" data-step="1">
+            <div class="ah" data-crumb="Plan selection"></div>
+            <div class="panes">
+              <div class="pane">
+                <h3>Tell us about you <small>2 minutes</small></h3>
+                <div class="a" style="--d:.1"><label>Who is covered</label><div class="chips" data-single><span class="chip on">Just me</span><span class="chip">Me + partner</span><span class="chip">Family</span></div></div>
+                <div class="a" style="--d:.2"><label>Ongoing conditions</label><div class="chips"><span class="chip on">Asthma</span><span class="chip">Diabetes</span><span class="chip">Allergies</span><span class="chip">None</span></div></div>
+                <div class="two a" style="--d:.3">
+                  <div><label>Monthly prescriptions</label><div class="field stp"><i data-stp="-1">-</i><b id="rx">2</b><i data-stp="1">+</i></div></div>
+                  <div><label>Home ZIP</label><div class="field"><input id="zip" inputmode="numeric" maxlength="5" placeholder="ZIP code" autocomplete="off" value="94110"><span id="city">San Francisco</span></div></div>
+                </div>
+                <div class="a" style="--d:.4"><label>Doctor to keep</label><div class="field set" id="doc"><i class="dc"></i><span class="ph">Tap to add a doctor</span><b class="dn">Dr. Patel <span>Pulmonology</span></b><svg class="i ok"><use href="#ck"/></svg></div></div>
+                <div class="a" style="--d:.5"><label>Risk comfort</label><div class="chips" data-single><span class="chip">Predictable bills</span><span class="chip on">Balanced</span><span class="chip">Lowest expected cost</span></div></div>
+              </div>
+              <div class="pane tint">
+                <h3>Your employer's plans</h3>
+                <div class="sub">Pulled from your employer's enrollment</div>
+                <div class="card plan a" style="--d:.5"><div class="ty">PPO</div><div class="nm"><b>InsureCo A PPO 500</b><span>$500 deductible, broad network</span></div><div class="pr">$220<small>per month</small></div></div>
+                <div class="card plan a" style="--d:.7"><div class="ty">HDHP</div><div class="nm"><b>InsureCo A HDHP 2000 + HSA</b><span>$2,000 deductible, employer adds $1,500 to HSA</span></div><div class="pr">$90<small>per month</small></div></div>
+                <div class="card plan a" style="--d:.9"><div class="ty">HMO</div><div class="nm"><b>InsureCo B HMO</b><span>$1,000 deductible, network only</span></div><div class="pr">$150<small>per month</small></div></div>
+                <div class="sub a" style="--d:1.2;margin-top:2px">Enrollment closes in 6 days</div>
+                <button class="btn" data-next>Find my best plan <svg class="i"><use href="#arr"/></svg></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2 recommendation -->
+          <section class="scr" data-step="2">
+            <div class="ah" data-crumb="Plan selection"></div>
+            <div class="panes">
+              <div class="pane">
+                <div class="card best a" style="--d:.1">
+                  <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">Best pick for you</span>
+                  <div style="font-weight:700;font-size:15px;margin-top:8px">InsureCo A HDHP 2000 + HSA</div>
+                  <div class="big">$1,730</div>
+                  <div class="cap">expected total cost per year</div>
+                </div>
+                <div class="card a" style="--d:.5">
+                  <div class="eq">
+                    <span>Premiums ($90 x 12)</span><span>$1,080</span>
+                    <span>Expected out of pocket</span><span>+ $2,150</span>
+                    <span style="color:var(--acc);font-weight:700">Employer HSA money</span><span style="color:var(--acc)">- $1,500</span>
+                    <span class="tot">Expected total</span><span class="tot">$1,730</span>
+                  </div>
+                </div>
+                <div class="chips a" style="--d:.8"><span class="tag g">Dr. Patel in network</span><span class="tag g">Both prescriptions covered</span><span class="tag y">Worst case year: $3,580</span></div>
+                <div class="why a" style="--d:1.1"><div class="lbl">Why this plan</div><ul><li><svg class="i"><use href="#ck"/></svg><span>$1,520 a year cheaper than the next best plan</span></li><li><svg class="i"><use href="#ck"/></svg><span>Employer HSA money covers most asthma care</span></li><li><svg class="i"><use href="#ck"/></svg><span>The only plan with Dr. Patel in network</span></li><li><svg class="i"><use href="#ck"/></svg><span>Lowest worst-case year of the three plans</span></li></ul></div>
+                <button class="btn" data-next>Enroll in this plan</button>
+              </div>
+              <div class="pane tint">
+                <h3>All three, on your real cost</h3>
+                <div class="sub">Premiums + expected out of pocket, minus employer HSA money</div>
+                <div class="card cmp a" style="--d:.3"><div class="h">InsureCo A HDHP 2000 + HSA<span style="color:var(--acc)">$1,730</span></div><div class="bar"><i class="g" style="width:44.6%;--d:.6"></i></div><div class="s">1,080 + 2,150 - 1,500 <em class="tag g">Best pick</em></div></div>
+                <div class="card cmp a" style="--d:.5"><div class="h">InsureCo B HMO<span>$3,250</span></div><div class="bar"><i style="width:83.8%;--d:.8"></i></div><div class="s">1,800 + 1,450 <em class="tag c">Dr. Patel out of network</em></div></div>
+                <div class="card cmp a" style="--d:.7"><div class="h">InsureCo A PPO 500<span>$3,880</span></div><div class="bar"><i style="width:100%;--d:1"></i></div><div class="s">2,640 + 1,240, costs $2,150 more <em class="tag c">Dr. Patel out of network</em></div></div>
+                <div class="sub a" style="--d:1.2;margin-top:auto">Modeled on asthma care, 2 monthly prescriptions, ZIP 94110</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3 benefits -->
+          <section class="scr" data-step="3">
+            <div class="ah" data-crumb="Benefits maxing"></div>
+            <div class="panes">
+              <div class="pane">
+                <div class="lbl" style="margin-bottom:-4px">Unused this year</div>
+                <div class="hero" id="count">$2,120</div>
+                <div class="sub" style="margin-top:0">Money and perks in your InsureCo A plan that you have not touched</div>
+                <div class="seg">
+                  <i style="width:35.4%;background:#0E5F4C;--d:.3"></i><i style="width:19.8%;background:#D8961A;--d:.45"></i><i style="width:28.3%;background:#2C9A7C;--d:.6"></i><i style="width:9.4%;background:#7BC4AE;--d:.75"></i><i style="width:7.1%;background:#B8DDD0;--d:.9"></i>
+                </div>
+                <div class="leg"><span><i style="background:#0E5F4C"></i>HSA</span><span><i style="background:#D8961A"></i>FSA</span><span><i style="background:#2C9A7C"></i>Gym</span><span><i style="background:#7BC4AE"></i>Wellness</span><span><i style="background:#B8DDD0"></i>Vision</span></div>
+                <div class="alert a" style="--d:1.1"><div class="n">26<small>DAYS</small></div><div><b>FSA: $420 expires Dec 31</b>Use it or lose it. 14 eligible items found.</div></div>
+                <div class="alert a" style="--d:1.3;background:var(--acc-t);border-color:#C8E3D9"><div class="n" style="color:var(--acc)">$750</div><div><b>Employer HSA money unclaimed</b>Your employer's contribution is waiting for one form.</div></div>
+                <button class="btn" data-next>Share with my personal agent <svg class="i"><use href="#arr"/></svg></button>
+              </div>
+              <div class="pane tint" style="gap:7px">
+                <h3>What you are leaving behind</h3>
+                <div class="row a" style="--d:.3"><i class="d" style="background:#0E5F4C"></i><div class="t"><b>Employer HSA money</b><span>Employer contribution, unclaimed</span></div><div class="v">$750</div></div>
+                <div class="row a" style="--d:.45"><i class="d" style="background:#D8961A"></i><div class="t"><b>Limited-purpose FSA</b><span>Expiring Dec 31</span></div><div class="v">$420</div></div>
+                <div class="row a" style="--d:.6"><i class="d" style="background:#2C9A7C"></i><div class="t"><b>Gym discount</b><span>$50 a month off at GymCo A</span></div><div class="v">$600</div></div>
+                <div class="row a" style="--d:.75"><i class="d" style="background:#7BC4AE"></i><div class="t"><b>Wellness reward</b><span>For your annual physical</span></div><div class="v">$200</div></div>
+                <div class="row a" style="--d:.9"><i class="d" style="background:#B8DDD0"></i><div class="t"><b>Vision allowance</b><span>Glasses or contact lenses</span></div><div class="v">$150</div></div>
+                <div class="row a" style="--d:1.05"><i class="d" style="background:#C9C1F5"></i><div class="t"><b>Therapy sessions</b><span>Included at no cost</span></div><div class="v">8 free</div></div>
+                <div class="sub a" style="--d:1.3;margin-top:auto">Read from 142 pages of InsureCo A plan documents</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4 connect -->
+          <section class="scr" data-step="4">
+            <div class="ah" data-crumb="Benefits maxing"></div>
+            <div class="panes">
+              <div class="pane">
+                <h3>Connect a personal agent</h3>
+                <div class="sub">So your benefits show up at the moment you are about to spend</div>
+                <div class="agents a" style="--d:.2">
+                  <div class="ag pick"><div class="lo" style="background:linear-gradient(135deg,#5B44F2,#8A5CF6)">M</div>Muse</div>
+                  <div class="ag"><div class="lo" style="background:#1F2A37">C</div>Compass</div>
+                  <div class="ag"><div class="lo" style="background:#E0872B">D</div>Dots</div>
+                </div>
+                <div class="link a" style="--d:.9">
+                  <div class="nd" style="background:var(--acc)">N</div><div class="wire"><i></i></div><div class="nd" style="background:var(--muse)">M</div>
+                  <span class="tag g a" style="--d:2.2;font-size:12px;padding:4px 10px">Connected</span>
+                </div>
+                <div class="sub a" style="--d:2.4;margin-top:0">Muse now knows your InsureCo A benefits and brings them up when relevant.</div>
+                <div class="lbl a" style="--d:1.2;margin:6px 0 -4px">Or share it manually</div>
+                <button class="btn ghost a" style="--d:1.3"><svg class="i"><use href="#copy"/></svg> Copy as text</button>
+                <button class="btn" data-next>Done</button>
+              </div>
+              <div class="pane tint" style="gap:7px">
+                <h3>What Health Navigator shares</h3>
+                <div class="tgrow a" style="--d:.4"><div class="t"><b>Plan documents</b><span>142 pages, summarised</span></div><i class="tg on" style="--d:1.3"></i></div>
+                <div class="tgrow a" style="--d:.5"><div class="t"><b>Perks and discounts</b><span>Gym, vision, wellness rewards</span></div><i class="tg on" style="--d:1.5"></i></div>
+                <div class="tgrow a" style="--d:.6"><div class="t"><b>HSA / FSA balances</b><span>Updated daily</span></div><i class="tg on" style="--d:1.7"></i></div>
+                <div class="tgrow a" style="--d:.7"><div class="t"><b>Deadlines</b><span>FSA expiry, enrollment, appeal windows</span></div><i class="tg on" style="--d:1.9"></i></div>
+                <div class="lbl a" style="--d:.9;margin:8px 0 -2px;color:var(--coral)">Not shared</div>
+                <div class="tgrow never a" style="--d:1"><svg class="i"><use href="#lock"/></svg><div class="t"><b>Claims and medical history</b><span>Never shared with your personal agent</span></div><i class="tg"></i></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5 home screen -->
+          <section class="scr home" data-step="5">
+            <div class="hgrid" id="hgrid"></div>
+            <div class="srch"><svg viewBox="0 0 12 12"><circle cx="5" cy="5" r="3.6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M7.8 7.8l3 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Search</div>
+            <div class="dock" id="dock"></div>
+          </section>
+
+          <!-- 6 muse -->
+          <section class="scr mu" data-step="6">
+            <div class="mh"><div class="lo">M</div><div><b>Muse</b> <span>your personal agent</span></div></div>
+            <div class="mgrid">
+              <div class="chat">
+                <div class="msg u" style="--d:.3">Find me a gym near the office, around $90 a month</div>
+                <div class="msg m" style="--d:2.4">Three gyms are within a 10 minute walk. Before you pick: you have <b>$50/month off at GymCo A</b> through your InsureCo A plan.
+                  <div class="offer"><div><b>GymCo A</b><br><span style="font-size:11.5px;color:var(--muted)">0.3 miles from the office</span></div><div class="p"><s>$89 / month</s>$39 / month</div></div>
+                  <span class="srcchip">From your InsureCo A benefits</span>
+                </div>
+                <div class="msg u" style="--d:3.9">Yes, sign me up</div>
+                <div class="msg m" style="--d:5.6">Done. Membership starts Monday with your member discount applied: $89 becomes $39. That is <b>$600 a year saved</b>.</div>
+                <div class="comp"><span class="typing"><i></i><i></i><i></i></span>Ask Muse anything</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7 denial -->
+          <section class="scr" data-step="7">
+            <div class="ah" data-crumb="Appeals"></div>
+            <div class="panes">
+              <div class="pane">
+                <div class="card den a" style="--d:.1">
+                  <div class="top2"><span class="lbl" style="margin:0">Pharmacy claim</span><span class="tag c" style="font-size:12px;padding:3px 10px">Denied</span></div>
+                  <div class="amt">$312.00</div>
+                  <div class="kv"><span>Medication</span><span>Budesonide-formoterol inhaler</span><span>Pharmacy</span><span>PharmacyCo A</span><span>Prescriber</span><span>Dr. Patel, pulmonologist</span><span>Date</span><span>Dec 2, 2026</span></div>
+                </div>
+                <div class="lbl a" style="--d:.4;margin-bottom:-4px">What InsureCo A sent you</div>
+                <div class="code a" style="--d:.5">CLAIM REJECTED<br>Reject code 75: prior authorization required<br>See plan formulary sec. 4.2</div>
+                <div class="sub a" style="--d:.8;margin-top:auto">You paid nothing yet. The pharmacy is holding the prescription.</div>
+              </div>
+              <div class="pane tint">
+                <div class="lbl" style="margin-bottom:-4px">In plain English</div>
+                <div class="plain a" style="--d:.9">The plan needs a form from Dr. Patel's office that was never sent.<small>Nothing is wrong with your prescription or your coverage.</small></div>
+                <div class="flow a" style="--d:1.2"><div>PharmacyCo A<small>submitted claim</small></div><em>&#9656;</em><div class="miss">Dr. Patel<small style="color:var(--coral)">form missing</small></div><em>&#9656;</em><div>InsureCo A<small>denied</small></div></div>
+                <div class="card win a" style="--d:1.5"><div class="h" style="display:flex;justify-content:space-between;font-weight:700"><span>Appeal window</span><span>180 days</span></div><div class="bar"><i style="width:98%;--d:1.8"></i></div><div style="font-size:11.5px;color:var(--muted)">177 days left, closes May 31, 2027</div></div>
+                <button class="btn" data-next>Handle it for me</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8 agent prepares -->
+          <section class="scr" data-step="8">
+            <div class="ah" data-crumb="Appeals"></div>
+            <div class="panes">
+              <div class="pane">
+                <h3>Preparing your appeal</h3>
+                <div class="sub">Nothing is sent until you confirm.</div>
+                <ul class="ck">
+                  <li style="--d:.3"><i class="bx"><svg class="i"><use href="#ck"/></svg></i><div><b>Read InsureCo A appeal policy</b><span>Pharmacy appeals, 14 pages</span></div></li>
+                  <li style="--d:1.1"><i class="bx"><svg class="i"><use href="#ck"/></svg></i><div><b>Identified prescriber and pharmacy</b><span>Dr. Patel, PharmacyCo A</span></div></li>
+                  <li style="--d:1.9"><i class="bx"><svg class="i"><use href="#ck"/></svg></i><div><b>Pre-filled the prior authorization form</b><span>Ready for Dr. Patel to sign</span></div></li>
+                  <li style="--d:2.7"><i class="bx"><svg class="i"><use href="#ck"/></svg></i><div><b>Drafted email to Dr. Patel's practice</b><span>Written in your name, asks for the form and chart notes</span></div></li>
+                  <li style="--d:3.5"><i class="bx"><svg class="i"><use href="#ck"/></svg></i><div><b>Drafted appeal letter</b><span>Cites formulary section 4.2</span></div></li>
+                  <li class="pend" style="--d:4.3"><i class="bx"></i><div><b>Waiting for your review</b><span>You confirm before anything goes out</span></div></li>
+                </ul>
+                <button class="btn a" style="--d:4.6" data-next>Review and confirm <svg class="i"><use href="#arr"/></svg></button>
+              </div>
+              <div class="pane tint">
+                <div class="lbl" style="margin-bottom:-4px">Prepared for you</div>
+                <div class="att a" style="--d:1.9"><span data-doc="pa"><i>PDF</i>Prior authorization form, pre-filled</span></div>
+                <div class="card mail a" style="--d:2.7">
+                  <div class="hd"><span>Draft to:</span> Dr. Patel's practice<br><span>From:</span> Alex R.<br><b>Prior authorization needed for my inhaler</b></div>
+                  <div class="bd">Hello, InsureCo A denied my inhaler claim on Dec 2 (reject code 75). Could you return the attached form with my last two chart notes?</div>
+                </div>
+                <div class="att a" style="--d:3.5"><span data-doc="letter"><i style="background:var(--acc)">DOC</i>Appeal letter, 1 page</span></div>
+                <div class="alert a" style="--d:4.3;margin-top:auto"><div class="n">3<small>ITEMS</small></div><div><b>Ready for your review</b>One email, one form, one appeal letter.</div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 9 confirm -->
+          <section class="scr" data-step="9">
+            <div class="ah" data-crumb="Appeals"></div>
+            <div class="panes">
+              <div class="pane">
+                <h3>Confirm before we send</h3>
+                <div class="sub">A quick check. Edit anything that looks wrong.</div>
+                <div class="card a" style="--d:.2"><div class="kv" style="margin:0"><span>Patient</span><span>Alex R.</span><span>Member ID</span><span>IA-2207-4418</span><span>Medication</span><span>Budesonide-formoterol inhaler</span><span>Prescriber</span><span>Dr. Patel</span><span>Practice email</span><span>frontdesk@drpatel.example <em class="tag">Edit</em></span></div></div>
+                <div class="lbl a" style="--d:.5;margin-bottom:-4px">You authorize Health Navigator to</div>
+                <div class="cf on a" style="--d:.6"><i><svg class="i"><use href="#ck"/></svg></i><span>Send this email to Dr. Patel's practice in my name</span></div>
+                <div class="cf on a" style="--d:.7"><i><svg class="i"><use href="#ck"/></svg></i><span>File the appeal with InsureCo A once the documents arrive</span></div>
+                <div class="cf on a" style="--d:.8"><i><svg class="i"><use href="#ck"/></svg></i><span>Share only what this claim requires</span></div>
+                <button class="btn" data-next>Confirm and send <svg class="i"><use href="#arr"/></svg></button>
+              </div>
+              <div class="pane tint">
+                <div class="lbl" style="margin-bottom:-4px">Email to Dr. Patel's practice</div>
+                <div class="card mail a" style="--d:.3">
+                  <div class="hd"><span>From:</span> Alex R.<br><span>To:</span> Dr. Patel's practice, front desk<br><b>Prior authorization needed for my inhaler</b></div>
+                  <div class="bd">Hello,<br>InsureCo A denied my budesonide-formoterol claim on Dec 2 (reject code 75: prior authorization required). Could you return the attached prior authorization form, signed by Dr. Patel, together with my last two chart notes?<br><br>Thank you,<br>Alex R.</div>
+                </div>
+                <div class="att a" style="--d:.6"><span data-doc="pa"><i>PDF</i>Prior authorization form, pre-filled</span><span data-doc="release"><i>PDF</i>Release signed by Alex</span><span data-doc="letter"><i style="background:var(--acc)">DOC</i>Appeal letter, 1 page</span></div>
+                <button class="btn ghost a" style="--d:.8;margin-top:auto">Edit email</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 10 outcome: waiting, then approved -->
+          <section class="scr" data-step="10" id="outcome">
+            <div class="ah" data-crumb="Appeals"></div>
+            <div class="panes">
+              <div class="pane">
+                <div class="st c wait">
+                  <div class="spin" style="margin-top:6px"></div>
+                  <h3 style="font-size:24px">Waiting for confirmation</h3>
+                  <div class="sub" style="margin-top:-6px">InsureCo A is reviewing your appeal</div>
+                  <ul class="ck" style="width:100%;text-align:left;margin-top:6px">
+                    <li style="--d:.2"><i class="bx"><svg class="i"><use href="#ck"/></svg></i><div><b>Email sent to Dr. Patel's practice</b><span>Form and chart notes requested</span></div></li>
+                    <li style="--d:.9"><i class="bx"><svg class="i"><use href="#ck"/></svg></i><div><b>2 documents received</b><span>Signed prior authorization, chart notes</span></div></li>
+                    <li style="--d:1.6"><i class="bx"><svg class="i"><use href="#ck"/></svg></i><div><b>Appeal filed via member portal</b><span>Confirmation IA-48213</span></div></li>
+                  </ul>
+                  <div class="sub" style="margin-top:auto">Decision expected within 72 hours. You will be notified.</div>
+                </div>
+                <div class="st c done">
+                  <div class="okc" style="margin-top:6px"><svg class="i"><use href="#ck"/></svg></div>
+                  <h3 class="a" style="font-size:24px;--d:.4">Appeal approved</h3>
+                  <div class="sub a" style="--d:.5;margin-top:-6px">Your inhaler is ready for pickup at PharmacyCo A</div>
+                  <div class="tiles a" style="--d:.7;width:100%">
+                    <div class="tile"><b>$312</b><span>refunded</span></div>
+                    <div class="tile"><b>$25</b><span>per refill, covered for 12 months</span></div>
+                    <div class="tile"><b>2 taps</b><span>Your effort</span></div>
+                  </div>
+                  <div class="card a" style="--d:1;width:100%"><div class="tl"><div class="x"><b>Denied</b><small>Dec 2</small></div><div><b>Appeal filed</b><small>Dec 2</small></div><div><b>Approved</b><small>Dec 5</small></div></div></div>
+                  <button class="btn" style="width:100%" data-go="0">Done</button>
+                </div>
+              </div>
+              <div class="pane tint">
+                <div class="st wait">
+                  <h3>What was filed</h3>
+                  <div class="sub">Sent to the InsureCo A appeals department</div>
+                  <div class="att a" style="--d:.9"><span data-doc="pa2"><i>PDF</i>Prior authorization, signed</span><span data-doc="chart"><i>PDF</i>Chart notes</span></div>
+                  <div class="att a" style="--d:1.6"><span data-doc="letter"><i style="background:var(--acc)">DOC</i>Appeal letter, 1 page</span></div>
+                  <div class="card filed a" style="--d:1.9;margin-top:auto"><svg class="i"><use href="#ck"/></svg><div>Appeal filed with InsureCo A<small>Waiting for their decision</small></div></div>
+                </div>
+                <div class="st done">
+                  <div class="letter a" style="--d:.3">
+                    <div class="lh"><b>InsureCo A</b><span>Appeals department<br>Ref IA-48213</span></div>
+                    <p>Dear Alex R.,</p>
+                    <p>We have completed the review of your appeal regarding the pharmacy claim dated December 2, 2026 for budesonide-formoterol.</p>
+                    <p>Based on the prior authorization and clinical notes submitted by Dr. Patel, <b>your appeal is approved</b>.</p>
+                    <p>The claim of $312.00 will be reprocessed. This medication is covered at a $25 copay through December 2027.</p>
+                    <p>Sincerely,<br>Member Appeals Team</p>
+                    <div class="stamp">APPROVED</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="pv" id="pv"><div class="sheet"><div class="ph2"><i id="pvt"></i><b id="pvn"></b><button id="pvx">Close</button></div><div class="pg" id="pvb"></div></div></div>
+        </div>
+        <div class="crease"></div>
+      </div>
+      <div class="shadow"></div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <span class="slabel" id="slabel"></span>
+    <button class="nb" id="prev">&#8249; Back</button>
+    <div class="dots" id="dots"></div>
+    <button class="nb pri" id="next">Next &#8250;</button>
+    <span class="hint">Arrow keys or Space</span>
+  </div>
+</section>
+
+<aside class="panel" id="panel"></aside>
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var STEPS=['Start','Tell us about you','Your best plan','Unused benefits','Connect your agent','Home screen','Ask Muse','Claim denied','Preparing the appeal','Confirm and send','Appeal outcome'];
+  var LAST=STEPS.length-1;
+  var MODS=[
+    {eyebrow:'The problem today',title:'Choosing and using health benefits is hard for employees',
+     cards:[['Choosing a plan','Picked on premium, in a rush, with no personal advice'],
+            ['Using the benefits','Perks, HSA and FSA money left on the table every year'],
+            ['Resolving a denied claim','Often a paperwork gap that goes unresolved']],
+     stat:{cls:'intro',num:'3',txt:'modules, one app: plan selection, benefits maxing, appeals',src:'Health Navigator, paid for by employers as an employee benefit'}},
+    {eyebrow:"Today's pain points: plan selection",title:'Choosing a plan is a guess',
+     cards:[['Compared on premium alone','The real cost hides in the fine print'],
+            ['Jargon few can define','Deductible, coinsurance, out-of-pocket maximum'],
+            ['Nobody models your situation','Your conditions, prescriptions and doctors are ignored'],
+            ['No personal advice','HR can list the options, not say which one fits you']]},
+    {eyebrow:"Today's pain points: benefits maxing",title:'Paid-for benefits go unused',
+     cards:[['Buried in a 100+ page document','Discounts, rewards and free services sit where nobody reads'],
+            ['Forgotten at the moment of purchase','Nobody recalls a gym discount while signing up for a gym'],
+            ['FSA is use it or lose it','Unspent balances disappear at the deadline'],
+            ['Employer HSA money goes unclaimed','Contributions employers offer are never picked up'],
+            ['Benefits live in a portal','Far from where spending decisions actually happen'],
+            ['Employers pay for unused benefits','The spend is real, the value to employees is not']],
+     stat:{cls:'w',num:'Nearly half',txt:'of FSA holders forfeit money in a typical year',src:'EBRI'},
+     priv:['Only plan information is shared','No sensitive health information protected by HIPAA: claims, diagnoses and prescriptions are never shared']},
+    {eyebrow:"Today's pain points: appeals",title:'Paperwork gaps are hard to close',
+     cards:[['Notices are written in codes','"Reject code 75" means nothing to a patient'],
+            ['Many denials are just paperwork','A missing prior authorization, a record the provider never sent'],
+            ['The patient becomes the messenger','Relaying between pharmacy, doctor and insurer'],
+            ['Every plan has its own process','Its own form, fax number and deadline'],
+            ['Many people stop midway','The steps take time and follow-up'],
+            ['Giving up has a cost','Paying out of pocket, or skipping the medication']],
+     stat:{num:'<1%',txt:'of denied marketplace claims are appealed',src:'KFF'}}
+  ];
+  var G='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">',F='<svg class="f" viewBox="0 0 60 60">',E='</svg>';
+  var GREEN='linear-gradient(180deg,#62f57a,#0bbd2a)';
+  var PET=['#f9a01b','#f6d41c','#b7d433','#5cc04a','#3fb6d9','#4a79d9','#a45bd1','#ee4d6e'].map(function(c,i){return '<ellipse cx="30" cy="17.5" rx="6.5" ry="11" fill="'+c+'" opacity=".82" transform="rotate('+(i*45)+' 30 30)"/>'}).join('');
+  var APPS=[
+    ['Photos','#fff',F+PET+E],
+    ['Camera','linear-gradient(180deg,#e6e8eb,#a4a8ae)',G.replace('#fff','#2b2d30')+'<rect x="3" y="7" width="18" height="12.500" rx="3"/><circle cx="12" cy="13.200" r="3.400"/><path d="M9 7l1.400-2.600h3.200L15 7"/>'+E],
+    ['Maps','#d3ebcd',F+'<path d="M-5 42L65 24" stroke="#fff" stroke-width="10"/><path d="M20 -5L33 65" stroke="#f7d774" stroke-width="7"/><circle cx="42" cy="22" r="7.500" fill="#2f7df6" stroke="#fff" stroke-width="3"/>'+E],
+    ['Clock','#0b0b0c',F+'<circle cx="30" cy="30" r="23.500" fill="#fff"/><path d="M30 30V13.500M30 30l11.500 6" stroke="#111" stroke-width="2.600" stroke-linecap="round"/><path d="M30 30l-8 13" stroke="#f0453a" stroke-width="1.400" stroke-linecap="round"/><circle cx="30" cy="30" r="2.200" fill="#111"/>'+E],
+    ['Notes','#fff',F+'<rect width="60" height="17" fill="#fbc531"/><path d="M9 29h42M9 39h42M9 49h28" stroke="#c9c9cf" stroke-width="2"/>'+E],
+    ['Music','linear-gradient(180deg,#fb5c74,#fa233b)',G+'<path d="M9.500 17V6.800l8.500-1.900V15"/><circle cx="7.300" cy="17" r="2.300" fill="#fff" stroke="none"/><circle cx="15.800" cy="15" r="2.300" fill="#fff" stroke="none"/>'+E],
+    ['Wallet','#111',F+'<rect x="10" y="13" width="40" height="12" rx="3.500" fill="#2f7df6"/><rect x="10" y="20" width="40" height="12" rx="3.500" fill="#f6a609"/><rect x="10" y="27" width="40" height="12" rx="3.500" fill="#35c759"/><rect x="10" y="34" width="40" height="13" rx="3.500" fill="#f0453a"/>'+E],
+    ['Health','#fff',G+'<path d="M12 19.500s-6.800-4.300-6.800-9A3.700 3.700 0 0112 8.300a3.700 3.700 0 016.800 2.200c0 4.700-6.800 9-6.800 9z" fill="#fa3c68" stroke="none"/>'+E],
+    ['Fitness','#0b0b0c',F+'<g fill="none" stroke-width="5.500" stroke-linecap="round" transform="rotate(-90 30 30)"><circle cx="30" cy="30" r="20" stroke="#fa114f" stroke-dasharray="100 200"/><circle cx="30" cy="30" r="13.500" stroke="#a6ff00" stroke-dasharray="60 200"/><circle cx="30" cy="30" r="7" stroke="#00d9f5" stroke-dasharray="28 200"/></g>'+E],
+    ['Settings','linear-gradient(180deg,#b3b7bd,#7b7f86)',F+'<circle cx="30" cy="30" r="17" fill="none" stroke="#2f3236" stroke-width="7" stroke-dasharray="5.200 3.700"/><circle cx="30" cy="30" r="12.500" fill="none" stroke="#2f3236" stroke-width="2.500"/><circle cx="30" cy="30" r="4" fill="#2f3236"/>'+E],
+    ['Health Navigator','#fff','<svg style="color:#0E5F4C;width:40px;height:40px"><use href="#lg"/></svg>'],
+    ['Muse','linear-gradient(135deg,#5B44F2,#8A5CF6)','M','go']
+  ];
+  var DOCK=[
+    ['Phone',GREEN,G+'<path d="M6.200 3.500h2.900l1.900 4.700-2.300 1.500a10.500 10.500 0 005.600 5.600l1.500-2.300 4.700 1.900v2.900a2.600 2.600 0 01-2.800 2.600A15.500 15.500 0 013.600 6.300a2.600 2.600 0 012.600-2.800z" fill="#fff" stroke="none"/>'+E],
+    ['Messages',GREEN,G+'<path d="M12 4.500c4.700 0 8.500 3 8.500 6.800s-3.800 6.800-8.500 6.800c-.9 0-1.800-.1-2.600-.3L5.500 19.500l.9-3.100c-1.800-1.300-2.900-3.100-2.900-5.100 0-3.800 3.800-6.800 8.500-6.800z" fill="#fff" stroke="none"/>'+E],
+    ['Mail','linear-gradient(180deg,#5ac8fa,#1a73e8)',G+'<rect x="3.500" y="6" width="17" height="12" rx="2.200" fill="#fff" stroke="none"/><path d="M4.200 7.500l7.800 5.500 7.800-5.500" stroke="#3b9bf0" stroke-width="1.300"/>'+E],
+    ['Browser','#fff',F+'<circle cx="30" cy="30" r="22.500" fill="#2f8df7"/><path d="M42 18L33.800 33.800 26.200 26.200z" fill="#f0453a"/><path d="M18 42l8.200-15.800 7.600 7.600z" fill="#fff"/>'+E]
+  ];
+  var WIDGETS='<div class="wd wx"><div class="bx"><b>San Francisco</b><div class="t">61&deg;</div><div class="c">Partly Cloudy<br>H:64&deg; L:52&deg;</div></div><span>Weather</span></div>'
+    +'<div class="wd cal wide"><div class="bx"><div class="lft"><div class="d">SATURDAY</div><div class="n">5</div><small>1 event today</small></div><div class="day"><div class="hrs"><span>9 AM</span><span>12 PM</span><span>3 PM</span><span>6 PM</span><span>9 PM</span></div><div class="blk">Claude Hackathon<small>9:00 AM to 9:00 PM</small></div></div></div><span>Calendar</span></div>';
+  function paForm(signed){
+    return '<h4>InsureCo A</h4><div class="mt">Prior authorization request, pharmacy benefit (form PA-12)</div><div class="fg">'
+      +'<div><small>Member</small>Alex R.</div><div><small>Member ID</small>IA-2207-4418</div>'
+      +'<div class="w"><small>Medication requested</small>Budesonide-formoterol inhaler, 160/4.5 mcg, 2 puffs twice daily</div>'
+      +'<div><small>Diagnosis</small>Persistent asthma</div><div><small>Claim date</small>Dec 2, 2026</div>'
+      +'<div><small>Prescriber</small>Dr. Patel, pulmonologist</div><div><small>Pharmacy</small>PharmacyCo A</div>'
+      +(signed
+        ?'<div class="w"><small>Therapies tried before</small>Alternative inhaler, Jul 2026: stopped, symptoms not controlled</div><div class="w"><small>Prescriber signature</small><span class="sgn">A. Patel</span> &nbsp; Dec 3, 2026</div>'
+        :'<div class="w todo"><small>Therapies tried before</small>To be completed by Dr. Patel</div><div class="w todo"><small>Prescriber signature</small>Sign here</div>')
+      +'</div><div class="pnote">'+(signed?'Returned by Dr. Patel\'s practice on Dec 3, 2026.':'7 of 9 fields pre-filled by Health Navigator from your plan and claim. The 2 highlighted fields are for Dr. Patel.')+'</div>';
+  }
+  var DOCS={
+    pa:{t:'PDF',n:'Prior authorization form, pre-filled',h:paForm(false)},
+    pa2:{t:'PDF',n:'Prior authorization, signed',h:paForm(true)},
+    letter:{t:'DOC',n:'Appeal letter, 1 page',h:'<h4>Appeal of a denied pharmacy claim</h4><div class="mt">To: InsureCo A, Appeals department &nbsp;|&nbsp; Member ID IA-2207-4418 &nbsp;|&nbsp; Claim date Dec 2, 2026</div>'
+      +'<p>Dear Appeals Team,</p>'
+      +'<p>I am writing to appeal the denial of my prescription for a budesonide-formoterol inhaler, rejected at PharmacyCo A on December 2, 2026 (reject code 75: prior authorization required).</p>'
+      +'<p>My pulmonologist, Dr. Patel, prescribed this medication for persistent asthma. The prior authorization your plan requires was not on file at the time of the claim. It is enclosed, signed by Dr. Patel, together with my two most recent chart notes.</p>'
+      +'<p>Under section 4.2 of the plan formulary, this medication is covered once a prior authorization is on file. I therefore request that the denial be reversed and the claim of $312.00 be reprocessed.</p>'
+      +'<p>Enclosures: prior authorization form (PA-12), chart notes (2 visits).</p>'
+      +'<p>Sincerely,<br><span class="sgn">Alex R.</span></p>'},
+    release:{t:'PDF',n:'Release signed by Alex',h:'<h4>Authorization to release health information</h4><div class="mt">Patient: Alex R. &nbsp;|&nbsp; Provider: Dr. Patel, pulmonologist</div>'
+      +'<p>I authorize Dr. Patel\'s practice to release the following to InsureCo A, for the sole purpose of appealing my pharmacy claim dated December 2, 2026:</p>'
+      +'<p>1. The completed prior authorization form for budesonide-formoterol.<br>2. Chart notes from my two most recent visits.</p>'
+      +'<p>This authorization covers only the documents listed above and expires 90 days after signature. I may revoke it in writing at any time.</p>'
+      +'<p><span class="sgn">Alex R.</span><br>Signed electronically, Dec 2, 2026</p>'},
+    chart:{t:'PDF',n:'Chart notes',h:'<h4>Dr. Patel, pulmonology</h4><div class="mt">Chart notes for Alex R. &nbsp;|&nbsp; 2 most recent visits</div>'
+      +'<p><b>Oct 14, 2026, follow-up.</b> Persistent asthma, well controlled on budesonide-formoterol 160/4.5 mcg, 2 puffs twice daily. No night symptoms. Plan: continue current therapy, review in 6 months.</p>'
+      +'<p><b>Jul 8, 2026, follow-up.</b> Trial of an alternative inhaler stopped after 6 weeks: daily symptoms and two uses of rescue inhaler per day. Plan: resume budesonide-formoterol.</p>'
+      +'<p><span class="sgn">A. Patel</span></p>'}
+  };
+  function openDoc(k){
+    var d=DOCS[k];if(!d)return;
+    $('#pvt').textContent=d.t;$('#pvt').style.background=d.t==='DOC'?'var(--acc)':'';
+    $('#pvn').textContent=d.n;$('#pvb').innerHTML='<div class="paper">'+d.h+'</div>';$('#pvb').scrollTop=0;
+    $('#pv').classList.add('on');
+  }
+  function closeDoc(){$('#pv').classList.remove('on')}
+  var step=0,curMod=-1,openTimer=null,apTimer=null;
+  var device=$('#device'),screen=$('#screen'),panel=$('#panel'),dots=$('#dots');
+  function modOf(s){return s===0?0:s<=2?1:s<=6?2:3}
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function appHtml(a){return '<div class="app'+(a[3]?' go" data-next':'"')+'><div class="ic" style="background:'+a[1]+'">'+a[2]+'</div><span>'+a[0]+'</span></div>'}
+  $('#hgrid').innerHTML=WIDGETS+APPS.map(appHtml).join('');
+  $('#dock').innerHTML=DOCK.map(appHtml).join('');
+
+  $$('.ah').forEach(function(h){
+    h.innerHTML='<div class="lg"><svg><use href="#lg"/></svg></div><b>Health Navigator</b><span class="crumb">/ '+h.dataset.crumb+'</span><div class="me">Alex<span class="av">AR</span></div>';
+  });
+  STEPS.forEach(function(_,i){var b=document.createElement('b');if(i===1||i===3||i===7)b.className='g';b.title=STEPS[i];b.onclick=function(){go(i)};dots.appendChild(b)});
+
+  function renderPanel(m){
+    var M=MODS[m],h='<div class="eyebrow">'+M.eyebrow+'</div><h2>'+esc(M.title)+'</h2><ul class="pains">';
+    M.cards.forEach(function(c,i){h+='<li style="--d:'+(0.15+i*0.09)+'"><div class="pc"><i class="n" style="font-style:normal">'+(i+1)+'</i><div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div></div></li>'});
+    h+='</ul>';
+    var s=M.stat;
+    if(s)h+='<div class="stat '+(s.cls==='intro'?'intro':'')+'"><div class="num '+(s.cls==='w'?'w':'')+'">'+esc(s.num)+'</div><p>'+esc(s.txt)+'<small>'+esc(s.src)+'</small></p></div>';
+    if(M.priv)h+='<div class="priv"><svg class="i"><use href="#lock"/></svg><p>'+esc(M.priv[0])+'<small>'+esc(M.priv[1])+'</small></p></div>';
+    panel.innerHTML=h;
+  }
+  function countUp(){
+    var el=$('#count'),t0=null,end=2120;
+    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent='$'+v.toLocaleString('en-US');if(p<1&&step===3)requestAnimationFrame(f);else el.textContent='$2,120'}
+    requestAnimationFrame(f);
+  }
+  function show(s){
+    $$('.scr').forEach(function(x){x.classList.toggle('on',+x.dataset.step===s)});
+    screen.classList.toggle('muse',s===5||s===6);
+    if(s===3)countUp();
+    if(s===LAST){
+      var o=$('#outcome');o.classList.remove('approved');clearTimeout(apTimer);
+      apTimer=setTimeout(function(){if(step===LAST)o.classList.add('approved')},3400);
+    }
+  }
+  function go(n){
+    n=Math.max(0,Math.min(LAST,n));closeDoc();
+    var was=step;step=n;
+    clearTimeout(openTimer);if(n!==LAST)clearTimeout(apTimer);
+    if(n===0){device.classList.add('closed');$$('.scr').forEach(function(x){x.classList.remove('on')})}
+    else if(device.classList.contains('closed')){
+      device.classList.remove('closed');
+      $$('.scr').forEach(function(x){x.classList.remove('on')});
+      openTimer=setTimeout(function(){show(step)},950);
+    } else if(n!==was){ $$('.scr').forEach(function(x){x.classList.remove('on')}); void screen.offsetWidth; show(n) }
+    var m=modOf(n);
+    if(m!==curMod){curMod=m;renderPanel(m)}
+    var pv=$('.priv'),st=$('.stat'),sp=n>=4&&n<=6;
+    if(pv){pv.style.display=sp?'flex':'none';if(st)st.style.display=sp?'none':'flex'}
+    $$('#tabs button').forEach(function(b,i){b.classList.toggle('on',m===i+1)});
+    $$('#dots b').forEach(function(b,i){b.classList.toggle('on',i===n)});
+    $('#slabel').innerHTML=n===0?'<b>Health Navigator</b> demo':'Step '+n+' of '+LAST+': <b>'+STEPS[n]+'</b>';
+    $('#next').innerHTML=n===0?'Start &#8250;':(n===LAST?'Restart':'Next &#8250;');
+  }
+  function next(){go(step===LAST?0:step+1)}
+  function prev(){go(step-1)}
+  $('#next').onclick=next;$('#prev').onclick=prev;
+  $('#cover').onclick=function(){if(step===0)next()};
+  $('#zip').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'');$('#city').textContent=this.value.length===5?'San Francisco':''});
+  document.addEventListener('click',function(e){
+    var dc=e.target.closest('[data-doc]');if(dc){openDoc(dc.dataset.doc);return}
+    if(e.target.closest('#pvx')||e.target.id==='pv'){closeDoc();return}
+    if(e.target.closest('.sheet'))return;
+    var c=e.target.closest('.chip');
+    if(c){var g=c.parentNode;if(g.hasAttribute('data-single'))[].forEach.call(g.children,function(x){if(x!==c)x.classList.remove('on')});c.classList.toggle('on');return}
+    var sp=e.target.closest('[data-stp]');
+    if(sp){var v=$('#rx');v.textContent=Math.max(0,Math.min(9,(+v.textContent)+(+sp.dataset.stp)));return}
+    if(e.target.closest('#doc')){$('#doc').classList.toggle('set');return}
+    var cf=e.target.closest('.cf');if(cf){cf.classList.toggle('on');return}
+    var t=e.target.closest('[data-next],[data-go]');if(!t)return;
+    if(t.hasAttribute('data-next'))next();else go(+t.dataset.go);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT'){if(e.key==='Enter'||e.key==='Escape')e.target.blur();return}
+    var k=e.key;
+    if($('#pv').classList.contains('on')){if(['Escape','ArrowRight','ArrowLeft',' ','Enter','Backspace','PageDown','PageUp'].indexOf(k)>=0){e.preventDefault();closeDoc()}return}
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next()}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev()}
+    else if(k==='1')go(1);else if(k==='2')go(3);else if(k==='3')go(7);
+    else if(k==='0'||k==='Home'||k==='Escape')go(0);
+  });
+  function fit(){
+    var f=$('#fit'),s=Math.min(f.clientWidth/800,f.clientHeight/690);
+    $('#scaler').style.transform='scale('+Math.max(.4,Math.min(1.45,s)).toFixed(3)+')';
+  }
+  window.addEventListener('resize',fit);fit();
+  go(0);
+})();
+</script>
+</body>
+</html>

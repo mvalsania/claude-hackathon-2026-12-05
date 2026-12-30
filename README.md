@@ -1,0 +1,32 @@
+# Claude hackathon, 5 December 2026
+
+What our team of three built in one day at a Claude hackathon on 5 December 2026.
+
+## What is here
+
+| Path | What it is |
+|---|---|
+| [`demo/index.html`](demo/index.html) | **Health Navigator**, the concept we presented: a clickable prototype of a health benefits assistant that an employer could offer to its employees. |
+| [`initial-idea/`](initial-idea/) | The first direction the team explored before settling on Health Navigator. |
+
+## Health Navigator
+
+One self-contained HTML file. Open it in a browser and step through with the arrow keys or the tabs.
+
+The prototype walks through three moments in an employee's year:
+
+1. **Plan selection.** A few questions (who is covered, ongoing conditions, prescriptions, doctors to keep), then the employer's plans compared on expected total yearly cost instead of premium alone.
+2. **Benefits maxing.** The perks and balances that come with the plan (employer HSA money, FSA deadlines, discounts), which the employee can share with a personal AI agent so they come up at the moment of spending.
+3. **Appeals.** A claim held up by a missing prior authorization form: the assistant explains the notice in plain English, prepares the email, the form and the letter, and sends nothing until the person confirms.
+
+Design choices worth noting:
+
+- **Human in the loop.** Every outbound action waits for an explicit confirmation, and the person can edit each draft first.
+- **Minimal sharing.** Only plan information goes to the personal agent. Claims and medical history never do.
+- **Agent to agent.** The assistant hands structured benefits to another agent, instead of expecting people to open one more portal.
+
+## Scope and limits
+
+- This is a front-end prototype made to tell a product story in a few minutes. It has no backend, makes no model calls at runtime and uses no real data.
+- Every person, company, plan, price, identifier and document in it is fictional.
+- Personal project, built outside of work. It is not affiliated with or endorsed by any employer, health plan or Anthropic, and it is not medical, legal or benefits advice.
