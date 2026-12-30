@@ -11,7 +11,9 @@ What our team of three built in one day at a Claude hackathon on 5 December 2026
 
 ## Health Navigator
 
-One self-contained HTML file. Open it in a browser and step through with the arrow keys or the tabs.
+**Live demo:** https://mvalsania.github.io/claude-hackathon-2026-12-05/demo/
+
+One self-contained HTML file. Step through with the arrow keys or the tabs.
 
 The prototype walks through three moments in an employee's year:
 
