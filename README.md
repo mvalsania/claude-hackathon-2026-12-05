@@ -1,6 +1,10 @@
 # Claude hackathon, 5 December 2026
 
-What our team of three built in one day at a **Claude hackathon** (building with Anthropic's Claude) on 5 December 2026. **The project was selected as a finalist.**
+<img src="assets/event-cover.jpg" alt="Claude Community San Francisco: Claude Build Day" width="320">
+
+*Event artwork by the organisers.*
+
+What our team of three built in one day at **Claude Build Day** ([Claude Community x Release Before Ready](https://luma.com/clauderbr)), a Claude hackathon in San Francisco presented by 500 Global, on 5 December 2026. **The project was selected as a finalist**: attendees voted, and the most-voted projects demoed on stage.
 
 Thirty minutes before the submission deadline, a teammate and I decided on a last-minute pivot: we set aside the idea we had built all day and submitted Health Navigator instead. Both are in this repository.
 
@@ -33,4 +37,4 @@ Design choices worth noting:
 
 - This is a front-end prototype made to tell a product story in a few minutes. It has no backend, makes no model calls at runtime and uses no real data.
 - Every person, company, plan, price, identifier and document in it is fictional.
-- Personal project, built outside of work. It is not affiliated with or endorsed by any employer, health plan or Anthropic, and it is not medical, legal or benefits advice.
+- Personal project, built outside of work. It is not affiliated with or endorsed by any employer, health plan, the event organisers or Anthropic, and it is not medical, legal or benefits advice.
